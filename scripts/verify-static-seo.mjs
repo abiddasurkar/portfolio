@@ -47,6 +47,7 @@ const REQUIRED_STATIC_FILES = [
   'ABID_FullStack_Developer_4Yrs_Experience.pdf',
   'googled2457e5cdbad9c63.html',
   'manifest.webmanifest',
+  'icon.svg',
   'favicon.ico',
   'logo192.png',
   'logo512.png',

@@ -70,7 +70,11 @@ export const metadata = {
     images: [`${SITE_URL}${USER_PROFILE.ogImagePath}`],
   },
   icons: {
-    icon: withBasePath('/favicon.ico'),
+    icon: [
+      { url: withBasePath('/icon.svg'), type: 'image/svg+xml' },
+      { url: withBasePath('/favicon.ico'), sizes: '64x64 48x48 32x32 16x16' },
+    ],
+    shortcut: withBasePath('/favicon.ico'),
     apple: withBasePath('/logo192.png'),
   },
   manifest: withBasePath('/manifest.webmanifest'),
