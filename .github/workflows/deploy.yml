@@ -36,6 +36,11 @@ jobs:
           EXPECTED_BASE_PATH: /portfolio
         run: npm run test:seo
 
+      - name: Run headless Chrome E2E & layout overflow suite
+        env:
+          EXPECTED_BASE_PATH: /portfolio
+        run: npm run test:e2e
+
       - name: Publish static export to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
         with:

@@ -8,9 +8,14 @@ const OUT_DIR = path.resolve('out');
 const BASE_PATH = (process.env.EXPECTED_BASE_PATH || '').replace(/\/$/, '');
 const LIVE_URL = process.env.LIVE_URL || '';
 const CHROME_CANDIDATES = [
+  process.env.CHROME_PATH,
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
   'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
-];
+  '/usr/bin/google-chrome',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+  '/opt/google/chrome/chrome',
+].filter(Boolean);
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
