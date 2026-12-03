@@ -8,7 +8,6 @@ import {
   Code,
   Cpu,
   BookOpen,
-  Compass,
   CheckCircle2,
 } from 'lucide-react';
 import { USER_PROFILE, withBasePath } from '@/lib/siteConfig';
@@ -264,49 +263,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2026 "Now" & Published Research */}
+      {/* Published Research */}
       <section className="py-10 pb-20">
         <div className="container mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-3xl p-6 sm:p-7 border bg-white border-zinc-200/90 dark:bg-zinc-900/60 dark:border-white/10">
-              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400 mb-3">
-                <Compass className="w-4 h-4" aria-hidden="true" />
-                <span>NOW (2026)</span>
-              </div>
-              <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-2">
-                What I&apos;m Building Right Now
-              </h3>
-              <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                Engineering enterprise AI governance &amp; multi-agent orchestration platforms for Mashreq Bank (UAE) via Synechron, while iterating on{' '}
-                <Link
-                  href="/projects/job-hunter-ai/"
-                  className="text-emerald-700 dark:text-emerald-400 font-medium hover:underline"
-                >
-                  Job Hunter AI
-                </Link>{' '}
-                and{' '}
-                <Link
-                  href="/projects/biai/"
-                  className="text-emerald-700 dark:text-emerald-400 font-medium hover:underline"
-                >
-                  BIAI
-                </Link>
-                .
-              </p>
+          <div className="rounded-3xl p-6 sm:p-8 border bg-white border-zinc-200/90 dark:bg-zinc-900/60 dark:border-white/10">
+            <div className="flex items-center gap-2 font-mono text-xs font-semibold text-amber-700 dark:text-amber-400 mb-3">
+              <BookOpen className="w-4 h-4" aria-hidden="true" />
+              <span>PUBLISHED RESEARCH</span>
             </div>
-
-            <div className="rounded-3xl p-6 sm:p-7 border bg-white border-zinc-200/90 dark:bg-zinc-900/60 dark:border-white/10">
-              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-amber-700 dark:text-amber-400 mb-3">
-                <BookOpen className="w-4 h-4" aria-hidden="true" />
-                <span>PUBLISHED RESEARCH</span>
-              </div>
-              <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-2">
-                Face Mask Detection System (IJIRSET, Oct 2021)
-              </h3>
-              <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                Peer-reviewed computer vision research built with TensorFlow, OpenCV, and Flask achieving 95% real-time detection accuracy during B.E. IT at the University of Mumbai.
-              </p>
-            </div>
+            <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white mb-2">
+              Face Mask Detection System (IJIRSET, Oct 2021)
+            </h3>
+            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
+              Peer-reviewed computer vision research built with TensorFlow, OpenCV, and Flask achieving 95% real-time detection accuracy during B.E. IT at the University of Mumbai.
+            </p>
           </div>
         </div>
       </section>
