@@ -134,6 +134,65 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Enterprise Clients & Employer Logos */}
+      <section className="py-6 border-y border-slate-200/70 dark:border-white/10 bg-slate-50/70 dark:bg-slate-900/40" aria-label="Organizations and Enterprise Clients">
+        <div className="container mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <p className="font-mono text-xs font-semibold tracking-wider uppercase text-slate-500 dark:text-slate-400">
+              Experience &amp; Enterprise Clients
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 flex-1 md:max-w-3xl">
+              {[
+                {
+                  name: 'Synechron',
+                  role: 'Employer · 4+ Years',
+                  abbr: 'SYN',
+                  href: 'https://www.synechron.com',
+                  badgeClass: 'bg-blue-950 text-sky-300 border-blue-800/70',
+                },
+                {
+                  name: 'Mashreq Bank',
+                  role: 'Current Client · UAE',
+                  abbr: 'MB',
+                  href: 'https://www.mashreq.com',
+                  badgeClass: 'bg-amber-600/15 text-amber-700 border-amber-500/30 dark:text-amber-300',
+                },
+                {
+                  name: 'Everest Re',
+                  role: 'Former Client · Reinsurance',
+                  abbr: 'ER',
+                  href: 'https://www.everestglobal.com',
+                  badgeClass: 'bg-sky-600/15 text-sky-800 border-sky-500/30 dark:text-sky-300',
+                },
+              ].map((org) => (
+                <a
+                  key={org.name}
+                  href={org.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 px-4 py-2.5 rounded-2xl border bg-white/90 border-slate-200/90 hover:border-blue-800/40 dark:bg-slate-900/70 dark:border-white/10 dark:hover:border-sky-400/40 transition-colors"
+                >
+                  <span
+                    className={`w-9 h-9 rounded-xl border font-mono text-xs font-bold flex items-center justify-center flex-shrink-0 ${org.badgeClass}`}
+                    aria-hidden="true"
+                  >
+                    {org.abbr}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                      {org.name}
+                    </div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                      {org.role}
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Dual-Discipline Bento */}
       <section className="py-10 md:py-14" aria-labelledby="dual-disciplines-heading">
         <div className="container mx-auto max-w-6xl px-4 sm:px-6">

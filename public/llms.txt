@@ -5,10 +5,17 @@
 - **Role:** Full Stack AI Engineer (Consultant via Synechron — Client: Mashreq Bank, UAE)
 - **Location:** Pune, Maharashtra, India
 - **Portfolio URL:** https://abiddasurkar.github.io/portfolio/
+- **Sitemap:** https://abiddasurkar.github.io/portfolio/sitemap.xml
+- **Robots:** https://abiddasurkar.github.io/portfolio/robots.txt
 - **GitHub:** https://github.com/abiddasurkar
 - **LinkedIn:** https://www.linkedin.com/in/abiddasurkar/
 - **Resume PDF:** https://abiddasurkar.github.io/portfolio/ABID_FullStack_Developer_4Yrs_Experience.pdf
 - **Email:** abiddasurkar@gmail.com
+
+## Organizations & Enterprise Clients
+- **Synechron** (Employer, Nov 2022 – Present): Full Stack AI Engineer & Consultant
+- **Mashreq Bank, UAE** (Current Client via Synechron): Enterprise Agentic Studio, AI Governance & Multi-Agent LLM Systems
+- **Everest Re** (Former Client via Synechron): Legacy jQuery-to-React & Kendo Grid Reinsurance Modernization
 
 ## Core Engineering Stack
 - **AI & Multi-Agent Systems:** LangGraph, LangChain, Azure OpenAI, Azure PTU, Claude, GPT models, RAG, Embeddings, AI Governance & LLM Guardrails
