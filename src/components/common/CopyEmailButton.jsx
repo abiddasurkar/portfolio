@@ -30,12 +30,12 @@ export default function CopyEmailButton({
     >
       {copied ? (
         <>
-          <Check className="w-4 h-4 text-emerald-500 flex-shrink-0" aria-hidden="true" />
+          <Check className="w-4 h-4 text-blue-700 dark:text-sky-400 flex-shrink-0" aria-hidden="true" />
           <span>{copiedLabel}</span>
         </>
       ) : (
         <>
-          <Copy className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" aria-hidden="true" />
+          <Copy className="w-4 h-4 text-blue-800 dark:text-sky-400 flex-shrink-0" aria-hidden="true" />
           <span>{label}</span>
         </>
       )}

@@ -11,10 +11,10 @@ const SHOWCASE_PROJECTS = projects.slice(0, 6);
 
 function getStatusClasses(status) {
   if (status === 'Completed') {
-    return 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300';
+    return 'bg-blue-700/10 border-blue-700/30 text-blue-800 dark:bg-sky-400/15 dark:border-sky-400/30 dark:text-sky-300';
   }
   if (status === 'Active') {
-    return 'bg-teal-500/10 border-teal-500/30 text-teal-700 dark:text-teal-300';
+    return 'bg-sky-500/10 border-sky-500/30 text-sky-700 dark:text-sky-300';
   }
   return 'bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-300';
 }
@@ -61,15 +61,15 @@ export default function HomeProjectsCarousel() {
               onClick={() => selectProject(index)}
               className={`w-full text-left p-4 rounded-2xl border transition-all duration-200 flex items-center gap-3.5 ${
                 isSelected
-                  ? 'bg-zinc-900 text-white border-zinc-800 shadow-lg dark:bg-zinc-900 dark:border-emerald-500/40'
-                  : 'bg-white/80 text-zinc-800 border-zinc-200/80 hover:border-zinc-300 dark:bg-zinc-900/40 dark:text-zinc-300 dark:border-white/10 dark:hover:border-white/20'
+                  ? 'bg-[#172554] text-white border-blue-900 shadow-lg dark:bg-slate-900 dark:border-sky-400/40'
+                  : 'bg-white/80 text-slate-800 border-slate-200/80 hover:border-blue-800/30 dark:bg-slate-900/45 dark:text-slate-300 dark:border-white/10 dark:hover:border-white/20'
               }`}
             >
               <span
                 className={`font-mono text-xs px-2 py-1 rounded-md ${
                   isSelected
-                    ? 'bg-emerald-500/20 text-emerald-300'
-                    : 'bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400'
+                    ? 'bg-sky-400/20 text-sky-300'
+                    : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
                 }`}
               >
                 0{index + 1}
@@ -78,7 +78,7 @@ export default function HomeProjectsCarousel() {
                 <div className="font-semibold text-sm truncate">{project.title}</div>
                 <div
                   className={`text-xs truncate ${
-                    isSelected ? 'text-zinc-300' : 'text-zinc-500 dark:text-zinc-400'
+                    isSelected ? 'text-slate-300' : 'text-slate-500 dark:text-slate-400'
                   }`}
                 >
                   {project.category}
@@ -86,7 +86,7 @@ export default function HomeProjectsCarousel() {
               </div>
               <ArrowRight
                 className={`w-4 h-4 flex-shrink-0 transition-transform ${
-                  isSelected ? 'text-emerald-400 translate-x-0.5' : 'opacity-30'
+                  isSelected ? 'text-sky-300 translate-x-0.5' : 'opacity-30'
                 }`}
                 aria-hidden="true"
               />
@@ -96,20 +96,20 @@ export default function HomeProjectsCarousel() {
       </div>
 
       {/* Spotlight Case Study Card */}
-      <article className="lg:col-span-8 rounded-3xl border bg-white border-zinc-200/90 shadow-xl dark:bg-zinc-900/75 dark:border-white/10 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
-        <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500" />
+      <article className="lg:col-span-8 rounded-3xl border bg-white border-slate-200/90 shadow-xl dark:bg-slate-900/75 dark:border-white/10 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+        <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#1e3a8a] via-blue-500 to-sky-400" />
 
         <div>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-zinc-900 dark:bg-emerald-500/15 border border-zinc-800 dark:border-emerald-500/30 text-emerald-400 flex items-center justify-center">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-11 h-11 rounded-2xl bg-[#172554] dark:bg-sky-500/15 border border-blue-900 dark:border-sky-400/30 text-sky-300 flex items-center justify-center flex-shrink-0">
                 <PortfolioIcon name={activeProject.icon} className="w-5 h-5" />
               </div>
-              <div>
-                <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+              <div className="min-w-0">
+                <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
                   {activeProject.category} • {activeProject.date}
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white tracking-tight">
+                <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
                   {activeProject.title}
                 </h3>
               </div>
@@ -124,13 +124,13 @@ export default function HomeProjectsCarousel() {
             </span>
           </div>
 
-          <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed mb-6">
+          <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed mb-6">
             {activeProject.description}
           </p>
 
           {activeProject.flowSteps && activeProject.flowSteps.length > 0 && (
-            <div className="mb-6 p-4 rounded-2xl border bg-zinc-50 border-zinc-200/80 dark:bg-zinc-950/60 dark:border-white/10">
-              <div className="flex items-center gap-2 text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-400 mb-3">
+            <div className="mb-6 p-4 rounded-2xl border bg-slate-50 border-slate-200/80 dark:bg-slate-950/60 dark:border-white/10">
+              <div className="flex items-center gap-2 text-xs font-mono font-semibold text-blue-800 dark:text-sky-400 mb-3">
                 <Layers className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>ARCHITECTURE FLOW</span>
               </div>
@@ -138,12 +138,12 @@ export default function HomeProjectsCarousel() {
                 {activeProject.flowSteps.map((step, i) => (
                   <div
                     key={step}
-                    className="px-3 py-2 rounded-xl border bg-white border-zinc-200 dark:bg-zinc-900 dark:border-white/10"
+                    className="px-3 py-2 rounded-xl border bg-white border-slate-200 dark:bg-slate-900 dark:border-white/10 min-w-0"
                   >
-                    <div className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400">
+                    <div className="font-mono text-[10px] text-blue-800 dark:text-sky-400">
                       0{i + 1}
                     </div>
-                    <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+                    <div className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
                       {step}
                     </div>
                   </div>
@@ -157,9 +157,9 @@ export default function HomeProjectsCarousel() {
               {activeProject.highlights.slice(0, 4).map((h) => (
                 <div
                   key={h}
-                  className="flex items-start gap-2 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300"
+                  className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300"
                 >
-                  <Zap className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" aria-hidden="true" />
+                  <Zap className="w-4 h-4 text-blue-700 dark:text-sky-400 mt-0.5 flex-shrink-0" aria-hidden="true" />
                   <span>{h}</span>
                 </div>
               ))}
@@ -167,24 +167,24 @@ export default function HomeProjectsCarousel() {
           )}
         </div>
 
-        <div className="pt-5 border-t border-zinc-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
+        <div className="pt-5 border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-1.5">
             {activeProject.tech.split(', ').map((tech) => (
               <span
                 key={tech}
-                className="px-2.5 py-1 rounded-lg font-mono text-xs bg-zinc-100 text-zinc-700 border border-zinc-200 dark:bg-zinc-800/80 dark:text-zinc-300 dark:border-white/10"
+                className="px-2.5 py-1 rounded-lg font-mono text-xs bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-800/80 dark:text-slate-300 dark:border-white/10"
               >
                 {tech}
               </span>
             ))}
           </div>
 
-          <div className="flex items-center gap-2 ml-auto">
+          <div className="flex flex-wrap items-center gap-2 ml-auto">
             <button
               type="button"
               onClick={goPrev}
               aria-label="Previous featured project"
-              className="p-2 rounded-xl border border-zinc-200 hover:bg-zinc-100 text-zinc-700 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-zinc-800 transition-colors"
+              className="p-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 dark:border-white/10 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
@@ -192,7 +192,7 @@ export default function HomeProjectsCarousel() {
               type="button"
               onClick={goNext}
               aria-label="Next featured project"
-              className="p-2 rounded-xl border border-zinc-200 hover:bg-zinc-100 text-zinc-700 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-zinc-800 transition-colors"
+              className="p-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 dark:border-white/10 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors"
             >
               <ArrowRight className="w-4 h-4" />
             </button>
@@ -203,7 +203,7 @@ export default function HomeProjectsCarousel() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${activeProject.title} GitHub repository`}
-                className="p-2 rounded-xl border border-zinc-200 hover:bg-zinc-100 text-zinc-700 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-zinc-800 transition-colors"
+                className="p-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 dark:border-white/10 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors"
               >
                 <GithubIcon className="w-4 h-4" />
               </a>
@@ -214,14 +214,14 @@ export default function HomeProjectsCarousel() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${activeProject.title} live website`}
-                className="p-2 rounded-xl border border-zinc-200 hover:bg-zinc-100 text-zinc-700 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-zinc-800 transition-colors"
+                className="p-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 dark:border-white/10 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors"
               >
                 <ExternalLink className="w-4 h-4" />
               </a>
             )}
             <Link
               href={`/projects/${activeProject.id}/`}
-              className="px-4 py-2 rounded-xl font-semibold text-xs sm:text-sm bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400 transition-colors"
+              className="px-4 py-2 rounded-xl font-semibold text-xs sm:text-sm bg-[#172554] text-white hover:bg-blue-900 dark:bg-sky-400 dark:text-slate-950 dark:hover:bg-sky-300 transition-colors whitespace-nowrap"
             >
               Case Study →
             </Link>

@@ -87,43 +87,43 @@ export default async function ProjectDetailPage({ params }) {
       <JsonLd data={caseStudySchema} />
 
       <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
-        <nav aria-label="Breadcrumb" className="mb-6 font-mono text-xs flex items-center gap-2 text-zinc-500 dark:text-zinc-400">
-          <Link href="/" className="hover:text-emerald-600 dark:hover:text-emerald-400">
+        <nav aria-label="Breadcrumb" className="mb-6 font-mono text-xs flex items-center gap-2 text-slate-500 dark:text-slate-400">
+          <Link href="/" className="hover:text-blue-800 dark:hover:text-sky-400">
             Home
           </Link>
           <span>/</span>
-          <Link href="/projects/" className="hover:text-emerald-600 dark:hover:text-emerald-400">
+          <Link href="/projects/" className="hover:text-blue-800 dark:hover:text-sky-400">
             Projects
           </Link>
           <span>/</span>
-          <span className="text-zinc-900 dark:text-white truncate">{project.title}</span>
+          <span className="text-slate-900 dark:text-white truncate">{project.title}</span>
         </nav>
 
-        <div className="rounded-3xl border shadow-xl overflow-hidden bg-white border-zinc-200 dark:bg-zinc-900/80 dark:border-white/10">
-          <div className="bg-zinc-900 p-6 sm:p-10 text-white border-b border-white/10">
+        <div className="rounded-3xl border shadow-xl overflow-hidden bg-white border-slate-200 dark:bg-slate-900/80 dark:border-white/10">
+          <div className="bg-gradient-to-r from-[#091124] via-[#172b52] to-[#0f172a] p-6 sm:p-10 text-white border-b border-white/10">
             <div className="flex flex-wrap items-center gap-2.5 mb-5 font-mono text-xs">
-              <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <span className="px-3 py-1 rounded-full bg-sky-400/20 text-sky-200 border border-sky-400/35">
                 {project.status}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-zinc-200">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-slate-200">
                 <Tag className="w-3.5 h-3.5" aria-hidden="true" />
                 {project.category}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-zinc-200">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-slate-200">
                 <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
                 {project.date}
               </span>
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 flex-shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-300 flex-shrink-0">
                 <PortfolioIcon name={project.icon} className="w-6 h-6" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-2">
                   {project.title}
                 </h1>
-                <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">
+                <p className="text-slate-200 text-sm sm:text-base leading-relaxed">
                   {project.description}
                 </p>
               </div>
@@ -135,7 +135,7 @@ export default async function ProjectDetailPage({ params }) {
               <section aria-labelledby="pipeline-heading">
                 <h2
                   id="pipeline-heading"
-                  className="text-sm font-mono font-semibold text-emerald-700 dark:text-emerald-400 mb-3 flex items-center gap-2"
+                  className="text-sm font-mono font-semibold text-blue-800 dark:text-sky-400 mb-3 flex items-center gap-2"
                 >
                   <Layers className="w-4 h-4" aria-hidden="true" />
                   SYSTEM ARCHITECTURE FLOW
@@ -144,12 +144,12 @@ export default async function ProjectDetailPage({ params }) {
                   {project.flowSteps.map((step, i) => (
                     <div
                       key={step}
-                      className="p-3.5 rounded-2xl border bg-zinc-50 border-zinc-200 dark:bg-zinc-950/60 dark:border-white/10"
+                      className="p-3.5 rounded-2xl border bg-slate-50 border-slate-200 dark:bg-slate-950/60 dark:border-white/10 min-w-0"
                     >
-                      <div className="text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-1">
+                      <div className="text-xs font-mono text-blue-800 dark:text-sky-400 mb-1">
                         0{i + 1}
                       </div>
-                      <div className="text-sm font-semibold text-zinc-900 dark:text-white">
+                      <div className="text-sm font-semibold text-slate-900 dark:text-white break-words">
                         {step}
                       </div>
                     </div>
@@ -160,22 +160,22 @@ export default async function ProjectDetailPage({ params }) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {project.problem && (
-                <section className="p-5 rounded-2xl border bg-zinc-50/80 border-zinc-200 dark:bg-zinc-950/50 dark:border-white/10">
-                  <h2 className="text-base font-bold text-zinc-900 dark:text-white mb-2">
+                <section className="p-5 rounded-2xl border bg-slate-50/80 border-slate-200 dark:bg-slate-950/50 dark:border-white/10">
+                  <h2 className="text-base font-bold text-slate-900 dark:text-white mb-2">
                     Problem Statement
                   </h2>
-                  <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                  <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                     {project.problem}
                   </p>
                 </section>
               )}
 
               {project.architecture && (
-                <section className="p-5 rounded-2xl border bg-zinc-50/80 border-zinc-200 dark:bg-zinc-950/50 dark:border-white/10">
-                  <h2 className="text-base font-bold text-zinc-900 dark:text-white mb-2">
+                <section className="p-5 rounded-2xl border bg-slate-50/80 border-slate-200 dark:bg-slate-950/50 dark:border-white/10">
+                  <h2 className="text-base font-bold text-slate-900 dark:text-white mb-2">
                     Architecture &amp; Solution
                   </h2>
-                  <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                  <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                     {project.architecture}
                   </p>
                 </section>
@@ -184,16 +184,16 @@ export default async function ProjectDetailPage({ params }) {
 
             {project.highlights && project.highlights.length > 0 && (
               <section>
-                <h2 className="text-lg font-bold text-zinc-900 dark:text-white mb-3">
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-3">
                   Key Engineering Highlights
                 </h2>
                 <ul className="space-y-2.5">
                   {project.highlights.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2.5 text-sm sm:text-base text-zinc-600 dark:text-zinc-300"
+                      className="flex items-start gap-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300"
                     >
-                      <Zap className="w-4 h-4 text-emerald-500 mt-1 flex-shrink-0" />
+                      <Zap className="w-4 h-4 text-blue-700 dark:text-sky-400 mt-1 flex-shrink-0" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -202,11 +202,11 @@ export default async function ProjectDetailPage({ params }) {
             )}
 
             {project.deepDive && project.deepDive.length > 0 && (
-              <section className="p-5 sm:p-6 rounded-2xl border bg-zinc-50/70 border-zinc-200 dark:bg-zinc-950/50 dark:border-white/10">
-                <h2 className="text-lg font-bold text-zinc-900 dark:text-white mb-3">
+              <section className="p-5 sm:p-6 rounded-2xl border bg-slate-50/70 border-slate-200 dark:bg-slate-950/50 dark:border-white/10">
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-3">
                   Engineering Deep Dive &amp; Implementation Notes
                 </h2>
-                <div className="space-y-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                <div className="space-y-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                   {project.deepDive.map((para) => (
                     <p key={para}>{para}</p>
                   ))}
@@ -216,7 +216,7 @@ export default async function ProjectDetailPage({ params }) {
 
             {relatedArticles.length > 0 && (
               <section>
-                <h2 className="text-lg font-bold text-zinc-900 dark:text-white mb-3">
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-3">
                   Related Engineering Articles
                 </h2>
                 <div className="space-y-2.5">
@@ -224,17 +224,17 @@ export default async function ProjectDetailPage({ params }) {
                     <Link
                       key={article.slug}
                       href={`/blog/${article.slug}/`}
-                      className="flex items-center justify-between gap-3 p-4 rounded-2xl border bg-zinc-50 border-zinc-200 hover:border-emerald-400 dark:bg-zinc-950/60 dark:border-white/10 dark:hover:border-emerald-500/40 transition-colors"
+                      className="flex items-center justify-between gap-3 p-4 rounded-2xl border bg-slate-50 border-slate-200 hover:border-blue-700/50 dark:bg-slate-950/60 dark:border-white/10 dark:hover:border-sky-400/40 transition-colors"
                     >
                       <div className="min-w-0">
-                        <div className="font-mono text-xs text-emerald-700 dark:text-emerald-400 mb-0.5">
+                        <div className="font-mono text-xs text-blue-800 dark:text-sky-400 mb-0.5">
                           {article.category} • {article.readTime}
                         </div>
-                        <div className="font-semibold text-sm text-zinc-900 dark:text-white truncate">
+                        <div className="font-semibold text-sm text-slate-900 dark:text-white truncate">
                           {article.title}
                         </div>
                       </div>
-                      <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+                      <BookOpen className="w-4 h-4 text-blue-800 dark:text-sky-400 flex-shrink-0" />
                     </Link>
                   ))}
                 </div>
@@ -242,12 +242,12 @@ export default async function ProjectDetailPage({ params }) {
             )}
 
             <section>
-              <h2 className="text-lg font-bold text-zinc-900 dark:text-white mb-3">Tech Stack</h2>
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-3">Tech Stack</h2>
               <div className="flex flex-wrap gap-2">
                 {techList.map((tech) => (
                   <span
                     key={tech}
-                    className="px-3 py-1 rounded-xl font-mono text-xs font-medium border bg-zinc-50 border-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:border-white/10 dark:text-zinc-300"
+                    className="px-3 py-1 rounded-xl font-mono text-xs font-medium border bg-slate-50 border-slate-200 text-slate-700 dark:bg-slate-800 dark:border-white/10 dark:text-slate-300"
                   >
                     {tech}
                   </span>
@@ -255,13 +255,13 @@ export default async function ProjectDetailPage({ params }) {
               </div>
             </section>
 
-            <div className="flex flex-wrap gap-3 pt-4 border-t border-zinc-200 dark:border-white/10">
+            <div className="flex flex-wrap gap-3 pt-4 border-t border-slate-200 dark:border-white/10">
               {project.githubUrl && (
                 <a
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm border bg-zinc-50 border-zinc-200 text-zinc-800 hover:bg-zinc-100 dark:bg-zinc-800 dark:border-white/15 dark:text-white transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm border bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100 dark:bg-slate-800 dark:border-white/15 dark:text-white transition-colors"
                 >
                   <GithubIcon className="w-4 h-4" />
                   <span>View Source on GitHub</span>
@@ -272,7 +272,7 @@ export default async function ProjectDetailPage({ params }) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-emerald-500 dark:text-zinc-950 transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm bg-blue-900 text-white hover:bg-blue-800 dark:bg-sky-400 dark:text-slate-950 dark:hover:bg-sky-300 transition-colors"
                 >
                   <ExternalLink className="w-4 h-4" />
                   <span>Open Live Demo</span>
@@ -280,7 +280,7 @@ export default async function ProjectDetailPage({ params }) {
               )}
               <Link
                 href="/projects/"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium text-sm border border-zinc-200 text-zinc-700 hover:bg-zinc-50 dark:border-white/15 dark:text-zinc-300 dark:hover:bg-white/5 ml-auto transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium text-sm border border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-white/15 dark:text-slate-300 dark:hover:bg-white/5 ml-auto transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>All Projects</span>
@@ -292,12 +292,12 @@ export default async function ProjectDetailPage({ params }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
           <Link
             href={`/projects/${prevProject.id}/`}
-            className="p-4 rounded-2xl border bg-white border-zinc-200 hover:border-emerald-400 dark:bg-zinc-900/60 dark:border-white/10 dark:hover:border-emerald-500/40 transition-colors flex items-center gap-3"
+            className="p-4 rounded-2xl border bg-white border-slate-200 hover:border-blue-700/50 dark:bg-slate-900/60 dark:border-white/10 dark:hover:border-sky-400/40 transition-colors flex items-center gap-3"
           >
-            <ArrowLeft className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+            <ArrowLeft className="w-4 h-4 text-blue-800 dark:text-sky-400 flex-shrink-0" />
             <div className="min-w-0">
-              <div className="font-mono text-[11px] text-zinc-500">Previous Case Study</div>
-              <div className="font-semibold text-sm text-zinc-900 dark:text-white truncate">
+              <div className="font-mono text-[11px] text-slate-500">Previous Case Study</div>
+              <div className="font-semibold text-sm text-slate-900 dark:text-white truncate">
                 {prevProject.title}
               </div>
             </div>
@@ -305,15 +305,15 @@ export default async function ProjectDetailPage({ params }) {
 
           <Link
             href={`/projects/${nextProject.id}/`}
-            className="p-4 rounded-2xl border bg-white border-zinc-200 hover:border-emerald-400 dark:bg-zinc-900/60 dark:border-white/10 dark:hover:border-emerald-500/40 transition-colors flex items-center justify-end text-right gap-3"
+            className="p-4 rounded-2xl border bg-white border-slate-200 hover:border-blue-700/50 dark:bg-slate-900/60 dark:border-white/10 dark:hover:border-sky-400/40 transition-colors flex items-center justify-end text-right gap-3"
           >
             <div className="min-w-0">
-              <div className="font-mono text-[11px] text-zinc-500">Next Case Study</div>
-              <div className="font-semibold text-sm text-zinc-900 dark:text-white truncate">
+              <div className="font-mono text-[11px] text-slate-500">Next Case Study</div>
+              <div className="font-semibold text-sm text-slate-900 dark:text-white truncate">
                 {nextProject.title}
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+            <ArrowRight className="w-4 h-4 text-blue-800 dark:text-sky-400 flex-shrink-0" />
           </Link>
         </div>
       </div>

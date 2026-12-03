@@ -15,7 +15,7 @@ export default function MobileMenu({ isOpen, links, onClose }) {
   return (
     <div
       id="mobile-nav"
-      className="lg:hidden mt-2 mx-4 rounded-2xl border backdrop-blur-xl shadow-xl overflow-hidden animate-slideDown bg-white/95 border-zinc-200 dark:bg-zinc-900/95 dark:border-white/10"
+      className="lg:hidden mt-2 mx-4 rounded-2xl border backdrop-blur-xl shadow-xl overflow-hidden animate-slideDown bg-white/95 border-slate-200 dark:bg-slate-900/95 dark:border-white/10"
     >
       <div className="p-2.5 space-y-1">
         {links.map(({ path, label, iconName }) => {
@@ -29,8 +29,8 @@ export default function MobileMenu({ isOpen, links, onClose }) {
               aria-current={isActive ? 'page' : undefined}
               className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
                 isActive
-                  ? 'bg-zinc-900 text-white dark:bg-emerald-500/15 dark:text-emerald-300 dark:border dark:border-emerald-500/30'
-                  : 'text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-white/5'
+                  ? 'bg-[#172554] text-white dark:bg-sky-500/15 dark:text-sky-300 dark:border dark:border-sky-400/30'
+                  : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/5'
               }`}
             >
               <Icon className="w-4 h-4" aria-hidden="true" />

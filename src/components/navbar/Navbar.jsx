@@ -24,7 +24,7 @@ export default function Navbar() {
       <nav
         className={`fixed top-0 left-0 right-0 transition-all duration-300 ${
           isScrolled
-            ? 'bg-[#FAF9F6]/85 dark:bg-[#09090B]/85 border-b border-zinc-200/80 dark:border-white/10 backdrop-blur-xl py-3 shadow-sm'
+            ? 'bg-[#FAF9F6]/85 dark:bg-[#080c14]/85 border-b border-slate-200/80 dark:border-white/10 backdrop-blur-xl py-3 shadow-sm'
             : 'bg-transparent py-4'
         }`}
         style={{ zIndex: 40 }}
@@ -33,7 +33,7 @@ export default function Navbar() {
         <div className="container mx-auto max-w-6xl px-4 sm:px-6 flex items-center justify-between gap-4">
           <Logo name={user.name} title={user.title} />
 
-          <div className="hidden lg:flex items-center gap-1 rounded-2xl p-1.5 border bg-white/80 border-zinc-200/80 shadow-sm backdrop-blur-md dark:bg-zinc-900/75 dark:border-white/10">
+          <div className="hidden lg:flex items-center gap-1 rounded-2xl p-1.5 border bg-white/80 border-slate-200/80 shadow-sm backdrop-blur-md dark:bg-slate-900/75 dark:border-white/10">
             {NAV_LINKS.map(({ path, label, iconName }) => (
               <NavLink key={path} path={path} label={label} iconName={iconName} />
             ))}

@@ -28,8 +28,8 @@ export default function BlogListClient() {
             onClick={() => setSelectedCategory(cat)}
             className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors border ${
               selectedCategory === cat
-                ? 'bg-zinc-900 text-white border-zinc-900 dark:bg-emerald-500 dark:text-zinc-950 dark:border-emerald-500'
-                : 'bg-white text-zinc-700 border-zinc-200 hover:border-emerald-400 dark:bg-zinc-900 dark:text-zinc-300 dark:border-white/10'
+                ? 'bg-[#172554] text-white border-[#172554] dark:bg-sky-400 dark:text-slate-950 dark:border-sky-400'
+                : 'bg-white text-slate-700 border-slate-200 hover:border-blue-700/50 dark:bg-slate-900 dark:text-slate-300 dark:border-white/10 dark:hover:border-sky-400/40'
             }`}
           >
             {cat}
@@ -41,11 +41,11 @@ export default function BlogListClient() {
         {filtered.map((article) => (
           <article
             key={article.slug}
-            className="rounded-3xl border bg-white border-zinc-200/90 hover:border-emerald-500/40 dark:bg-zinc-900/75 dark:border-white/10 dark:hover:border-emerald-500/40 p-6 sm:p-7 flex flex-col justify-between transition-all shadow-sm hover:-translate-y-0.5"
+            className="rounded-3xl border bg-white border-slate-200/90 hover:border-blue-700/40 dark:bg-slate-900/75 dark:border-white/10 dark:hover:border-sky-400/40 p-6 sm:p-7 flex flex-col justify-between transition-all shadow-sm hover:-translate-y-0.5"
           >
             <div>
-              <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-500 dark:text-zinc-400 mb-3">
-                <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+              <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-slate-500 dark:text-slate-400 mb-3">
+                <span className="px-2.5 py-1 rounded-full bg-blue-700/10 text-blue-800 dark:bg-sky-400/15 dark:text-sky-300 border border-blue-700/25 dark:border-sky-400/25">
                   {article.category}
                 </span>
                 <span className="inline-flex items-center gap-1">
@@ -58,26 +58,26 @@ export default function BlogListClient() {
                 </span>
               </div>
 
-              <h2 className="text-xl font-bold text-zinc-900 dark:text-white mb-2.5 leading-snug">
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2.5 leading-snug">
                 <Link
                   href={`/blog/${article.slug}/`}
-                  className="hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors"
+                  className="hover:text-blue-800 dark:hover:text-sky-400 transition-colors"
                 >
                   {article.title}
                 </Link>
               </h2>
 
-              <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mb-5">
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
                 {article.summary}
               </p>
             </div>
 
-            <div className="pt-4 border-t border-zinc-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+            <div className="pt-4 border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap gap-1.5">
                 {article.tags.slice(0, 4).map((tag) => (
                   <span
                     key={tag}
-                    className="px-2 py-0.5 rounded-md font-mono text-[11px] bg-zinc-100 text-zinc-700 border border-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:border-white/10"
+                    className="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-white/10"
                   >
                     {tag}
                   </span>
@@ -86,7 +86,7 @@ export default function BlogListClient() {
 
               <Link
                 href={`/blog/${article.slug}/`}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:text-emerald-600 dark:text-emerald-400 dark:hover:text-emerald-300 ml-auto"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-800 hover:text-blue-700 dark:text-sky-400 dark:hover:text-sky-300 ml-auto whitespace-nowrap"
               >
                 <BookOpen className="w-4 h-4" aria-hidden="true" />
                 <span>Read Article</span>

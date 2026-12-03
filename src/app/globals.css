@@ -18,18 +18,18 @@ html.dark {
 }
 
 html.dark body {
-  background-color: #09090b;
-  color: #fafafa;
+  background-color: #080c14;
+  color: #f8fafc;
 }
 
 ::selection {
-  background-color: rgba(16, 185, 129, 0.22);
-  color: #064e3b;
+  background-color: rgba(30, 58, 138, 0.18);
+  color: #172554;
 }
 
 html.dark ::selection {
-  background-color: rgba(16, 185, 129, 0.28);
-  color: #ecfdf5;
+  background-color: rgba(56, 189, 248, 0.25);
+  color: #e0f2fe;
 }
 
 ::-webkit-scrollbar {
@@ -37,20 +37,20 @@ html.dark ::selection {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(228, 228, 231, 0.5);
+  background: rgba(226, 232, 240, 0.55);
 }
 
 html.dark ::-webkit-scrollbar-track {
-  background: rgba(24, 24, 27, 0.8);
+  background: rgba(15, 23, 42, 0.85);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #10b981, #0d9488);
+  background: linear-gradient(to bottom, #1e3a8a, #2563eb);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #059669, #0f766e);
+  background: linear-gradient(to bottom, #172554, #1d4ed8);
 }
 
 .scrollbar-hide {

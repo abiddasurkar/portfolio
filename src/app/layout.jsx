@@ -83,7 +83,7 @@ export const metadata = {
 export const viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#faf9f6' },
-    { media: '(prefers-color-scheme: dark)', color: '#09090b' },
+    { media: '(prefers-color-scheme: dark)', color: '#080c14' },
   ],
 };
 
@@ -145,7 +145,7 @@ export default function RootLayout({ children }) {
         <ThemeScript />
         <JsonLd data={personSchema} />
       </head>
-      <body className="font-sans min-h-screen flex flex-col relative overflow-x-hidden transition-colors duration-300 bg-[#FAF9F6] text-zinc-900 dark:bg-[#09090B] dark:text-zinc-100">
+      <body className="font-sans min-h-screen flex flex-col relative overflow-x-hidden transition-colors duration-300 bg-[#FAF9F6] text-slate-900 dark:bg-[#080c14] dark:text-slate-100">
         <AppProvider>
           <ThemeProvider>
             <BackgroundEffects />

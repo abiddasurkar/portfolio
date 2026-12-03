@@ -156,6 +156,10 @@ for (const relHtml of EXPECTED_HTML_FILES) {
     assert.ok(!html.includes(banned), `Found stale string "${banned}" in ${relHtml}`);
   }
 
+  // Guard against double-encoded UTF-8 mojibake (e.g., Windows-1252 mangled emojis or dashes)
+  const MOJIBAKE_RE = /\u00F0\u0178|\u00E2\u20AC|\u00E2\u2013|\u00E2\u0161|\u00C2\u00B7/;
+  assert.ok(!MOJIBAKE_RE.test(html), `Found UTF-8 mojibake in ${relHtml}`);
+
   // Validate JSON-LD scripts
   const jsonLdMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   assert.ok(jsonLdMatches.length >= 1, `Expected JSON-LD schema in ${relHtml}`);

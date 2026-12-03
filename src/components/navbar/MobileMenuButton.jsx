@@ -8,7 +8,7 @@ const MobileMenuButton = React.memo(({ isOpen, onToggle }) => {
     <button
       type="button"
       onClick={onToggle}
-      className="lg:hidden p-2.5 rounded-xl border transition-all duration-200 bg-white border-zinc-200 text-zinc-700 hover:bg-zinc-100 dark:bg-zinc-900 dark:border-white/10 dark:text-zinc-200 dark:hover:bg-zinc-800"
+      className="lg:hidden p-2.5 rounded-xl border transition-all duration-200 bg-white border-slate-200 text-slate-700 hover:bg-slate-100 dark:bg-slate-900 dark:border-white/10 dark:text-slate-200 dark:hover:bg-slate-800"
       aria-label={isOpen ? 'Close menu' : 'Open menu'}
       aria-expanded={isOpen}
       aria-controls="mobile-nav"

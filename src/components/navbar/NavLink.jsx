@@ -18,14 +18,14 @@ const NavLink = React.memo(({ path, label, iconName }) => {
       href={path}
       className={`relative flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
         isActive
-          ? 'bg-zinc-900 text-white shadow-sm dark:bg-emerald-500/15 dark:text-emerald-300 dark:border dark:border-emerald-500/30'
-          : 'text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/60 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-white/5 border border-transparent'
+          ? 'bg-[#172554] text-white shadow-sm dark:bg-sky-500/15 dark:text-sky-300 dark:border dark:border-sky-400/30'
+          : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-white/5 border border-transparent'
       }`}
       aria-current={isActive ? 'page' : undefined}
     >
       <Icon
         className={`w-4 h-4 ${
-          isActive ? 'text-emerald-400 dark:text-emerald-300' : 'text-zinc-400 dark:text-zinc-500'
+          isActive ? 'text-sky-300 dark:text-sky-300' : 'text-slate-400 dark:text-slate-500'
         }`}
         aria-hidden="true"
       />

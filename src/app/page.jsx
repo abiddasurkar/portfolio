@@ -29,27 +29,27 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Column: Narrative & Primary Actions */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border bg-white border-zinc-200 text-zinc-700 dark:bg-zinc-900 dark:border-white/10 dark:text-zinc-300 shadow-sm">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <div className="inline-flex max-w-full items-center gap-2.5 px-3.5 py-1.5 rounded-full border bg-white border-slate-200 text-slate-700 dark:bg-slate-900 dark:border-white/10 dark:text-slate-300 shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-blue-700 dark:bg-sky-400 flex-shrink-0 animate-pulse" />
                 <span className="font-mono text-xs">
                   Mashreq Bank (UAE) via Synechron · Open to AI &amp; Full-Stack Roles
                 </span>
               </div>
 
               <div className="space-y-3">
-                <p className="font-mono text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+                <p className="font-mono text-sm font-semibold text-blue-800 dark:text-sky-400">
                   {USER_PROFILE.name} — {USER_PROFILE.title}
                 </p>
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 leading-[1.08]">
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-slate-50 leading-[1.08]">
                   Engineering{' '}
-                  <span className="bg-gradient-to-r from-emerald-600 via-teal-500 to-sky-600 dark:from-emerald-400 dark:via-teal-300 dark:to-sky-400 bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-[#172554] via-blue-700 to-sky-600 dark:from-sky-300 dark:via-blue-400 dark:to-amber-200 bg-clip-text text-transparent">
                     Agentic AI Systems
                   </span>{' '}
                   &amp; Scalable Web Apps.
                 </h1>
               </div>
 
-              <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
                 Delivering enterprise AI governance platforms, multi-agent LLM orchestration, and high-craft Next.js &amp; Python (FastAPI) systems — currently consulting for Mashreq Bank (UAE) via Synechron.
               </p>
 
@@ -59,7 +59,7 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href="/projects/"
-                  className="px-6 py-3 rounded-xl font-semibold text-sm bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400 shadow-sm transition-all inline-flex items-center gap-2 group"
+                  className="px-6 py-3 rounded-xl font-semibold text-sm bg-blue-900 text-white hover:bg-blue-800 dark:bg-sky-400 dark:text-slate-950 dark:hover:bg-sky-300 shadow-sm transition-all inline-flex items-center gap-2 group"
                 >
                   <span>Explore {projects.length} Case Studies</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -67,14 +67,14 @@ export default function HomePage() {
 
                 <Link
                   href="/about/"
-                  className="px-6 py-3 rounded-xl font-semibold text-sm border border-zinc-300 bg-white text-zinc-800 hover:border-zinc-400 dark:border-white/15 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-white/30 transition-all"
+                  className="px-6 py-3 rounded-xl font-semibold text-sm border border-slate-300 bg-white text-slate-800 hover:border-blue-800/50 dark:border-white/15 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-sky-400/50 transition-all"
                 >
                   Experience &amp; Dossier
                 </Link>
 
                 <Link
                   href="/contact/"
-                  className="px-5 py-3 rounded-xl font-semibold text-sm text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors"
+                  className="px-5 py-3 rounded-xl font-semibold text-sm text-slate-600 hover:text-blue-900 dark:text-slate-400 dark:hover:text-sky-300 transition-colors"
                 >
                   Contact →
                 </Link>
@@ -83,7 +83,7 @@ export default function HomePage() {
 
             {/* Right Column: Executive Profile Card with Real Portrait */}
             <div className="lg:col-span-5">
-              <div className="rounded-3xl border bg-white border-zinc-200/90 shadow-xl dark:bg-zinc-900/80 dark:border-white/10 p-6 space-y-6">
+              <div className="rounded-3xl border bg-white border-slate-200/90 shadow-xl dark:bg-slate-900/80 dark:border-white/10 p-6 space-y-6">
                 <div className="flex items-center gap-4">
                   <div className="relative flex-shrink-0">
                     <Image
@@ -92,21 +92,21 @@ export default function HomePage() {
                       width={112}
                       height={132}
                       priority
-                      className="w-24 h-28 sm:w-28 sm:h-32 rounded-2xl object-cover object-[center_12%] border-2 border-emerald-500/40 shadow-md"
+                      className="w-24 h-28 sm:w-28 sm:h-32 rounded-2xl object-cover object-[center_12%] border-2 border-blue-900/40 dark:border-sky-400/40 shadow-md"
                     />
                   </div>
                   <div className="min-w-0">
-                    <div className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-emerald-700 dark:text-emerald-400 mb-1">
-                      <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    <div className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-blue-800 dark:text-sky-400 mb-1">
+                      <CheckCircle2 className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
                       <span>Active Consultant</span>
                     </div>
-                    <h2 className="text-xl font-bold text-zinc-900 dark:text-white truncate">
+                    <h2 className="text-xl font-bold text-slate-900 dark:text-white truncate">
                       {USER_PROFILE.name}
                     </h2>
-                    <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                    <p className="text-sm text-slate-600 dark:text-slate-400">
                       Consultant · Synechron
                     </p>
-                    <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400 mt-0.5">
+                    <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
                       React · Next.js · FastAPI · LangGraph
                     </p>
                   </div>
@@ -117,12 +117,12 @@ export default function HomePage() {
                   {executiveMetrics.map((metric) => (
                     <div
                       key={metric.label}
-                      className="p-3.5 rounded-2xl border bg-zinc-50 border-zinc-200/80 dark:bg-zinc-950/60 dark:border-white/10"
+                      className="p-3.5 rounded-2xl border bg-slate-50 border-slate-200/80 dark:bg-slate-950/60 dark:border-white/10"
                     >
-                      <div className="text-xl sm:text-2xl font-bold font-mono text-zinc-900 dark:text-emerald-400">
+                      <div className="text-xl sm:text-2xl font-bold font-mono text-blue-950 dark:text-sky-400">
                         {metric.value}
                       </div>
-                      <div className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
+                      <div className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
                         {metric.label}
                       </div>
                     </div>
@@ -139,35 +139,35 @@ export default function HomePage() {
         <div className="container mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <p className="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">
+              <p className="font-mono text-xs font-semibold text-blue-800 dark:text-sky-400 mb-1">
                 CORE CAPABILITIES
               </p>
               <h2
                 id="dual-disciplines-heading"
-                className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white"
+                className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white"
               >
                 Two Disciplines, One Full-Stack AI Engineer
               </h2>
             </div>
             <Link
               href="/about/"
-              className="text-sm font-medium text-emerald-700 dark:text-emerald-400 hover:underline"
+              className="text-sm font-medium text-blue-800 dark:text-sky-400 hover:underline"
             >
               View full skills matrix →
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-3xl p-6 sm:p-8 border bg-white border-zinc-200/90 shadow-sm dark:bg-zinc-900/60 dark:border-white/10">
+            <div className="rounded-3xl p-6 sm:p-8 border bg-white border-slate-200/90 shadow-sm dark:bg-slate-900/65 dark:border-white/10">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-blue-900/10 border border-blue-900/20 text-blue-800 dark:bg-sky-500/15 dark:border-sky-400/30 dark:text-sky-400 flex items-center justify-center flex-shrink-0">
                   <Code className="w-5 h-5" aria-hidden="true" />
                 </div>
-                <h3 className="text-xl font-bold text-zinc-900 dark:text-white">
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white">
                   Frontend &amp; UX Architecture
                 </h3>
               </div>
-              <ul className="space-y-2.5 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 mb-5">
+              <ul className="space-y-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-5">
                 <li>• Next.js, React, TypeScript &amp; Tailwind CSS component architectures</li>
                 <li>• Migrated 16+ legacy jQuery reinsurance screens with Kendo React Grid</li>
                 <li>• 6-agent Figma-to-React UI generation supporting MUI, shadcn/ui &amp; Tailwind</li>
@@ -176,7 +176,7 @@ export default function HomePage() {
                 {['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Kendo UI'].map((tag) => (
                   <span
                     key={tag}
-                    className="px-2.5 py-1 rounded-lg font-mono text-xs bg-zinc-100 text-zinc-700 border border-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:border-white/10"
+                    className="px-2.5 py-1 rounded-lg font-mono text-xs bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-white/10"
                   >
                     {tag}
                   </span>
@@ -184,16 +184,16 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="rounded-3xl p-6 sm:p-8 border bg-white border-zinc-200/90 shadow-sm dark:bg-zinc-900/60 dark:border-white/10">
+            <div className="rounded-3xl p-6 sm:p-8 border bg-white border-slate-200/90 shadow-sm dark:bg-slate-900/65 dark:border-white/10">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/25 text-teal-700 dark:text-teal-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-sky-600/10 border border-sky-600/25 text-sky-700 dark:bg-amber-500/15 dark:border-amber-400/30 dark:text-amber-300 flex items-center justify-center flex-shrink-0">
                   <Cpu className="w-5 h-5" aria-hidden="true" />
                 </div>
-                <h3 className="text-xl font-bold text-zinc-900 dark:text-white">
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white">
                   AI Agents &amp; Cloud Systems
                 </h3>
               </div>
-              <ul className="space-y-2.5 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 mb-5">
+              <ul className="space-y-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-5">
                 <li>• Enterprise Agentic Studio &amp; LLM governance guardrails for Mashreq Bank UAE</li>
                 <li>• 8-agent Pega-to-Camunda BPMN pipeline achieving 89%+ mapping accuracy</li>
                 <li>• Python, FastAPI, LangGraph, Azure OpenAI, Claude, pgvector, Kafka &amp; AKS</li>
@@ -202,7 +202,7 @@ export default function HomePage() {
                 {['Python', 'FastAPI', 'LangGraph', 'Azure OpenAI', 'Docker & AKS'].map((tag) => (
                   <span
                     key={tag}
-                    className="px-2.5 py-1 rounded-lg font-mono text-xs bg-zinc-100 text-zinc-700 border border-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:border-white/10"
+                    className="px-2.5 py-1 rounded-lg font-mono text-xs bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-white/10"
                   >
                     {tag}
                   </span>
@@ -218,16 +218,16 @@ export default function HomePage() {
         <div className="container mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <p className="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">
+              <p className="font-mono text-xs font-semibold text-blue-800 dark:text-sky-400 mb-1">
                 SELECTED WORK
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
                 Featured Case Studies
               </h2>
             </div>
             <Link
               href="/projects/"
-              className="text-sm font-medium text-emerald-700 dark:text-emerald-400 hover:underline"
+              className="text-sm font-medium text-blue-800 dark:text-sky-400 hover:underline"
             >
               Browse all {projects.length} projects →
             </Link>
@@ -240,19 +240,19 @@ export default function HomePage() {
       {/* Technical Writing & Published Research */}
       <section className="py-10 pb-20">
         <div className="container mx-auto max-w-6xl px-4 sm:px-6 space-y-6">
-          <div className="rounded-3xl p-6 sm:p-8 border bg-white border-zinc-200/90 dark:bg-zinc-900/60 dark:border-white/10">
+          <div className="rounded-3xl p-6 sm:p-8 border bg-white border-slate-200/90 dark:bg-slate-900/65 dark:border-white/10">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
               <div>
-                <p className="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">
+                <p className="font-mono text-xs font-semibold text-blue-800 dark:text-sky-400 mb-1">
                   ENGINEERING WRITING
                 </p>
-                <h2 className="text-2xl font-bold text-zinc-900 dark:text-white">
+                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
                   Architecture Deep Dives
                 </h2>
               </div>
               <Link
                 href="/blog/"
-                className="text-sm font-medium text-emerald-700 dark:text-emerald-400 hover:underline"
+                className="text-sm font-medium text-blue-800 dark:text-sky-400 hover:underline"
               >
                 Read all {articles.length} articles →
               </Link>
@@ -263,17 +263,17 @@ export default function HomePage() {
                 <Link
                   key={article.slug}
                   href={`/blog/${article.slug}/`}
-                  className="p-4 rounded-2xl border bg-zinc-50/70 border-zinc-200/80 hover:border-emerald-500/40 dark:bg-zinc-950/60 dark:border-white/10 dark:hover:border-emerald-500/40 transition-colors flex flex-col justify-between"
+                  className="p-4 rounded-2xl border bg-slate-50/75 border-slate-200/80 hover:border-blue-700/40 dark:bg-slate-950/60 dark:border-white/10 dark:hover:border-sky-400/40 transition-colors flex flex-col justify-between"
                 >
                   <div>
-                    <div className="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 mb-1.5">
+                    <div className="font-mono text-[11px] text-blue-800 dark:text-sky-400 mb-1.5">
                       {article.category} • {article.readTime}
                     </div>
-                    <h3 className="font-bold text-sm text-zinc-900 dark:text-white mb-2 line-clamp-2">
+                    <h3 className="font-bold text-sm text-slate-900 dark:text-white mb-2 line-clamp-2">
                       {article.title}
                     </h3>
                   </div>
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2">
+                  <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">
                     {article.summary}
                   </p>
                 </Link>
@@ -281,15 +281,15 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="rounded-3xl p-6 sm:p-8 border bg-white border-zinc-200/90 dark:bg-zinc-900/60 dark:border-white/10">
+          <div className="rounded-3xl p-6 sm:p-8 border bg-white border-slate-200/90 dark:bg-slate-900/65 dark:border-white/10">
             <div className="flex items-center gap-2 font-mono text-xs font-semibold text-amber-700 dark:text-amber-400 mb-3">
               <BookOpen className="w-4 h-4" aria-hidden="true" />
               <span>PUBLISHED RESEARCH</span>
             </div>
-            <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white mb-2">
+            <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2">
               Face Mask Detection System (IJIRSET, Oct 2021)
             </h3>
-            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
               Peer-reviewed computer vision research built with TensorFlow, OpenCV, and Flask achieving 95% real-time detection accuracy during B.E. IT at the University of Mumbai.
             </p>
           </div>

@@ -79,6 +79,45 @@ function startStaticServer() {
   });
 }
 
+async function assertNoOverflow(page, label) {
+  const report = await page.evaluate(() => {
+    const docOverflow = document.documentElement.scrollWidth > document.documentElement.clientWidth + 1;
+    const cardOverflows = [];
+    document.querySelectorAll('article').forEach((article) => {
+      const aRect = article.getBoundingClientRect();
+      if (aRect.width === 0) return;
+      article.querySelectorAll('a, button').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) return;
+        if (r.right > aRect.right + 1 || r.left < aRect.left - 1) {
+          cardOverflows.push({
+            text: (el.innerText || el.getAttribute('aria-label') || el.tagName).trim().slice(0, 40),
+            elRight: Math.round(r.right),
+            cardRight: Math.round(aRect.right),
+          });
+        }
+      });
+    });
+    return {
+      docOverflow,
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+      cardOverflows,
+    };
+  });
+
+  assert.equal(
+    report.docOverflow,
+    false,
+    `Horizontal page overflow on ${label}: scrollWidth=${report.scrollWidth} > clientWidth=${report.clientWidth}`
+  );
+  assert.equal(
+    report.cardOverflows.length,
+    0,
+    `Card child overflow on ${label}: ${JSON.stringify(report.cardOverflows)}`
+  );
+}
+
 async function run() {
   const executablePath = findBrowserExecutable();
   const started = LIVE_URL ? { server: null, origin: new URL(LIVE_URL).origin } : await startStaticServer();
@@ -116,6 +155,7 @@ async function run() {
     console.log(`[1/7] Testing Home (${rootUrl})...`);
     await page.goto(rootUrl, { waitUntil: 'networkidle' });
     await page.locator('h1').waitFor();
+    await assertNoOverflow(page, 'Home desktop');
     const heroText = await page.locator('h1').innerText();
     assert.match(heroText, /Agentic AI Systems/);
 
@@ -165,6 +205,7 @@ async function run() {
     // 3. MOBILE NAVBAR MODULE
     console.log('[3/7] Testing Mobile Navbar drawer...');
     await page.setViewportSize({ width: 390, height: 844 });
+    await assertNoOverflow(page, 'Home mobile');
     const openMenuBtn = page.getByRole('button', { name: 'Open menu' });
     await openMenuBtn.click();
     await page.locator('#mobile-nav').waitFor({ state: 'visible' });
@@ -173,7 +214,9 @@ async function run() {
     await openMenuBtn.click();
     await page.locator('#mobile-nav a', { hasText: 'About' }).click();
     await page.waitForURL('**/about/');
+    await assertNoOverflow(page, 'About mobile');
     await page.setViewportSize({ width: 1440, height: 900 });
+    await assertNoOverflow(page, 'About desktop');
 
     // 4. ABOUT MODULE
     console.log('[4/7] Testing About page & interactive tabs...');
@@ -196,6 +239,12 @@ async function run() {
     // 5. PROJECTS MODULE
     console.log('[5/8] Testing Projects search, filters, view modes, and modals...');
     await page.goto(`${rootUrl}projects/`, { waitUntil: 'networkidle' });
+    await assertNoOverflow(page, 'Projects desktop');
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await assertNoOverflow(page, 'Projects laptop 1280px');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await assertNoOverflow(page, 'Projects mobile');
+    await page.setViewportSize({ width: 1440, height: 900 });
     const searchInput = page.getByLabel('Search projects');
     await searchInput.fill('LangGraph');
     await page.getByRole('link', { name: 'Job Hunter AI' }).first().waitFor();
@@ -223,6 +272,7 @@ async function run() {
     // 7. WRITING / BLOG MODULE
     console.log('[7/8] Testing Writing / Blog index, filter & TechArticle page...');
     await page.goto(`${rootUrl}blog/`, { waitUntil: 'networkidle' });
+    await assertNoOverflow(page, 'Blog desktop');
     await page.getByRole('button', { name: 'Multi-Agent Systems' }).click();
     await page.getByRole('link', { name: /Designing an 8-Agent Pega-to-Camunda/i }).click();
     await page.waitForURL('**/blog/8-agent-pega-to-camunda-langgraph/');
@@ -231,6 +281,7 @@ async function run() {
     // 8. CONTACT & 404
     console.log('[8/8] Testing Contact & 404...');
     await page.goto(`${rootUrl}contact/`, { waitUntil: 'networkidle' });
+    await assertNoOverflow(page, 'Contact desktop');
     await page.getByRole('button', { name: /Copy Email Address/i }).click();
     await page.getByRole('button', { name: /Email Copied/i }).waitFor();
 

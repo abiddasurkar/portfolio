@@ -78,30 +78,30 @@ export default async function BlogDetailPage({ params }) {
       <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
         <nav
           aria-label="Breadcrumb"
-          className="mb-6 font-mono text-xs flex items-center gap-2 text-zinc-500 dark:text-zinc-400"
+          className="mb-6 font-mono text-xs flex items-center gap-2 text-slate-500 dark:text-slate-400"
         >
-          <Link href="/" className="hover:text-emerald-600 dark:hover:text-emerald-400">
+          <Link href="/" className="hover:text-blue-800 dark:hover:text-sky-400">
             Home
           </Link>
           <span>/</span>
-          <Link href="/blog/" className="hover:text-emerald-600 dark:hover:text-emerald-400">
+          <Link href="/blog/" className="hover:text-blue-800 dark:hover:text-sky-400">
             Writing
           </Link>
           <span>/</span>
-          <span className="text-zinc-900 dark:text-white truncate">{article.title}</span>
+          <span className="text-slate-900 dark:text-white truncate">{article.title}</span>
         </nav>
 
-        <div className="rounded-3xl border shadow-xl overflow-hidden bg-white border-zinc-200 dark:bg-zinc-900/80 dark:border-white/10">
-          <header className="bg-zinc-900 p-6 sm:p-10 text-white border-b border-white/10">
+        <div className="rounded-3xl border shadow-xl overflow-hidden bg-white border-slate-200 dark:bg-slate-900/80 dark:border-white/10">
+          <header className="bg-gradient-to-r from-[#091124] via-[#172b52] to-[#0f172a] p-6 sm:p-10 text-white border-b border-white/10">
             <div className="flex flex-wrap items-center gap-2.5 mb-4 font-mono text-xs">
-              <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <span className="px-3 py-1 rounded-full bg-sky-400/20 text-sky-200 border border-sky-400/35">
                 {article.category}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-zinc-200">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-slate-200">
                 <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
                 {article.publishedAt}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-zinc-200">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-slate-200">
                 <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                 {article.readTime}
               </span>
@@ -110,19 +110,19 @@ export default async function BlogDetailPage({ params }) {
             <h1 className="text-2xl sm:text-4xl font-bold tracking-tight mb-3 leading-tight">
               {article.title}
             </h1>
-            <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">{article.summary}</p>
+            <p className="text-slate-200 text-sm sm:text-base leading-relaxed">{article.summary}</p>
           </header>
 
           <div className="p-6 sm:p-10 space-y-8">
             {article.sections.map((section) => (
               <section key={section.heading} className="space-y-3">
-                <h2 className="text-xl font-bold text-zinc-900 dark:text-white">
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white">
                   {section.heading}
                 </h2>
                 {section.paragraphs?.map((para) => (
                   <p
                     key={para}
-                    className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed"
+                    className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"
                   >
                     {para}
                   </p>
@@ -132,9 +132,9 @@ export default async function BlogDetailPage({ params }) {
                     {section.bullets.map((bullet) => (
                       <li
                         key={bullet}
-                        className="flex items-start gap-2.5 text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed"
+                        className="flex items-start gap-2.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"
                       >
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2.5 flex-shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-blue-700 dark:bg-sky-400 mt-2.5 flex-shrink-0" />
                         <span>{bullet}</span>
                       </li>
                     ))}
@@ -143,12 +143,12 @@ export default async function BlogDetailPage({ params }) {
               </section>
             ))}
 
-            <div className="pt-6 border-t border-zinc-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
+            <div className="pt-6 border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-wrap gap-1.5">
                 {article.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2.5 py-1 rounded-lg font-mono text-xs border bg-zinc-50 border-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:border-white/10 dark:text-zinc-300"
+                    className="px-2.5 py-1 rounded-lg font-mono text-xs border bg-slate-50 border-slate-200 text-slate-700 dark:bg-slate-800 dark:border-white/10 dark:text-slate-300"
                   >
                     {tag}
                   </span>
@@ -158,7 +158,7 @@ export default async function BlogDetailPage({ params }) {
               {relatedProject && (
                 <Link
                   href={`/projects/${relatedProject.id}/`}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-emerald-500 dark:text-zinc-950"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-900 text-white hover:bg-blue-800 dark:bg-sky-400 dark:text-slate-950 dark:hover:bg-sky-300"
                 >
                   <Layers className="w-4 h-4" aria-hidden="true" />
                   <span>Related: {relatedProject.title}</span>
@@ -171,12 +171,12 @@ export default async function BlogDetailPage({ params }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
           <Link
             href={`/blog/${prevArticle.slug}/`}
-            className="p-4 rounded-2xl border bg-white border-zinc-200 hover:border-emerald-400 dark:bg-zinc-900/60 dark:border-white/10 dark:hover:border-emerald-500/40 transition-colors flex items-center gap-3"
+            className="p-4 rounded-2xl border bg-white border-slate-200 hover:border-blue-700/50 dark:bg-slate-900/60 dark:border-white/10 dark:hover:border-sky-400/40 transition-colors flex items-center gap-3"
           >
-            <ArrowLeft className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+            <ArrowLeft className="w-4 h-4 text-blue-800 dark:text-sky-400 flex-shrink-0" />
             <div className="min-w-0">
-              <div className="font-mono text-[11px] text-zinc-500">Previous Article</div>
-              <div className="font-semibold text-sm text-zinc-900 dark:text-white truncate">
+              <div className="font-mono text-[11px] text-slate-500">Previous Article</div>
+              <div className="font-semibold text-sm text-slate-900 dark:text-white truncate">
                 {prevArticle.title}
               </div>
             </div>
@@ -184,15 +184,15 @@ export default async function BlogDetailPage({ params }) {
 
           <Link
             href={`/blog/${nextArticle.slug}/`}
-            className="p-4 rounded-2xl border bg-white border-zinc-200 hover:border-emerald-400 dark:bg-zinc-900/60 dark:border-white/10 dark:hover:border-emerald-500/40 transition-colors flex items-center justify-end text-right gap-3"
+            className="p-4 rounded-2xl border bg-white border-slate-200 hover:border-blue-700/50 dark:bg-slate-900/60 dark:border-white/10 dark:hover:border-sky-400/40 transition-colors flex items-center justify-end text-right gap-3"
           >
             <div className="min-w-0">
-              <div className="font-mono text-[11px] text-zinc-500">Next Article</div>
-              <div className="font-semibold text-sm text-zinc-900 dark:text-white truncate">
+              <div className="font-mono text-[11px] text-slate-500">Next Article</div>
+              <div className="font-semibold text-sm text-slate-900 dark:text-white truncate">
                 {nextArticle.title}
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+            <ArrowRight className="w-4 h-4 text-blue-800 dark:text-sky-400 flex-shrink-0" />
           </Link>
         </div>
       </div>
