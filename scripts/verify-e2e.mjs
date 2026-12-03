@@ -6,6 +6,7 @@ import { chromium } from 'playwright-core';
 
 const OUT_DIR = path.resolve('out');
 const BASE_PATH = (process.env.EXPECTED_BASE_PATH || '').replace(/\/$/, '');
+const LIVE_URL = process.env.LIVE_URL || '';
 const CHROME_CANDIDATES = [
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
   'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
@@ -80,8 +81,9 @@ function startStaticServer() {
 
 async function run() {
   const executablePath = findBrowserExecutable();
-  const { server, origin } = await startStaticServer();
-  const rootUrl = `${origin}${BASE_PATH}/`;
+  const started = LIVE_URL ? { server: null, origin: new URL(LIVE_URL).origin } : await startStaticServer();
+  const { server, origin } = started;
+  const rootUrl = LIVE_URL ? (LIVE_URL.endsWith('/') ? LIVE_URL : `${LIVE_URL}/`) : `${origin}${BASE_PATH}/`;
   const browser = await chromium.launch({ executablePath, headless: true });
 
   const errors = [];
@@ -126,8 +128,9 @@ async function run() {
 
     // Verify Resume PDF link returns 200
     const resumeHref = await page.locator('a[download]').first().getAttribute('href');
-    const resumeRes = await page.request.get(`${origin}${resumeHref}`);
-    assert.equal(resumeRes.status(), 200, `Resume PDF HTTP status failed: ${resumeHref}`);
+    const resumeTargetUrl = resumeHref.startsWith('http') ? resumeHref : `${origin}${resumeHref}`;
+    const resumeRes = await page.request.get(resumeTargetUrl);
+    assert.equal(resumeRes.status(), 200, `Resume PDF HTTP status failed: ${resumeTargetUrl}`);
 
     // Verify Copy Email button
     await page.getByRole('button', { name: /Copy Email/i }).click();
@@ -225,7 +228,7 @@ async function run() {
     console.log('PASS: All 7 E2E modules verified cleanly in headless Chrome with 0 runtime errors.');
   } finally {
     await browser.close();
-    server.close();
+    if (server) server.close();
   }
 }
 
