@@ -1,49 +1,93 @@
-import { 
-  Briefcase, 
-  GraduationCap, 
-  Award, 
-  Code, 
-  Settings, 
-  BarChart3, 
-  TestTube,
-  Smartphone,
-  Cloud,
-  BookOpen,
-  DollarSign,
-  Database,
-  Monitor,
-  MessageCircle,
-  Pencil,
-  User
-} from 'lucide-react';
-
-
-export const experience = [
+﻿export const experience = [
   {
     id: 1,
-    title: 'Frontend Developer',
-    company: 'Synechron Technologies',
-    location: 'Pune, India',
-    duration: 'Nov 2022 – Present',
+    title: 'Consultant - Full Stack AI Engineer',
+    company: 'Mashreq (via Synechron)',
+    location: 'Pune, India Â· Client: Mashreq Bank, UAE',
+    duration: 'April 2026 â€“ Present',
     employmentType: 'Full-time',
-    roles: ['React Developer', 'Next.js Specialist', 'UI Engineer'],
+    roles: ['Full Stack AI Engineer', 'AI Governance & Agentic Workflows', 'Cloud & Platform'],
     achievements: [
-      'Modernized 16+ legacy apps to React and Next.js with Kendo React components, reducing load time by 40%',
-      'Improved app performance by 25% using React.memo, useMemo, and dynamic imports',
-      'Built responsive dashboards using AG Grid, Highcharts, and Nivo for real-time analytics',
-      'Integrated OAuth 2.0, JWT, and LDAP authentication with RBAC (Role-Based Access Control)',
-      'Automated CI/CD pipelines on Azure DevOps and GitHub Actions, cutting deployment time by 60%',
-      'Configured Nginx reverse proxy, Docker Compose, and SSL for production-grade deployments',
-      'Mentored 3 junior developers on modern React patterns and best practices'
+      'Delivering an AI governance and agentic workflow platform (Enterprise Agentic Studio) for Mashreq Bank, UAE using Next.js, TypeScript, Python (FastAPI), and LangGraph',
+      'Built an 8-agent AI pipeline (Python, FastAPI, LangGraph, Azure OpenAI) converting Pega workflows to Camunda BPMN XML with 89%+ mapping accuracy, backed by WebSockets and Kafka',
+      'Built a 6-agent LLM solution (LangGraph, Claude, GPT models) converting Figma designs into production React apps supporting MUI, Tailwind, Ant Design, Chakra UI, and shadcn/ui',
+      'Integrated Azure OpenAI, Azure PTU throughput allocation, Claude, RAG, and LLM guardrails with OAuth 2.0, SSO, JWT, and PAT security across Azure Kubernetes Service (AKS) & Docker',
+      'Developed AI document extraction features with React Hook Form & Material UI, improving data processing efficiency by 25% and client adoption by 15%',
     ],
     technologies: [
-      'React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3',
-      'Tailwind CSS', 'Kendo UI', 'AG Grid', 'Highcharts', 'Nivo',
-      'Azure', 'Docker', 'CI/CD', 'OAuth 2.0', 'JWT', 'REST APIs'
+      'React',
+      'Next.js',
+      'TypeScript',
+      'Python',
+      'FastAPI',
+      'LangGraph',
+      'LangChain',
+      'Azure OpenAI',
+      'Claude',
+      'PostgreSQL & pgvector',
+      'WebSockets & Kafka',
+      'Azure Kubernetes Service (AKS)',
+      'Docker',
     ],
-    icon: Briefcase,
+    icon: 'Briefcase',
+    companyUrl: 'https://www.mashreq.com',
+    highlight: true,
+  },
+  {
+    id: 2,
+    title: 'Consultant - Frontend Developer',
+    company: 'Everest (via Synechron)',
+    location: 'Pune, India',
+    duration: 'March 2024 â€“ July 2025',
+    employmentType: 'Full-time',
+    roles: ['React Developer', 'UI Modernization Lead'],
+    achievements: [
+      'Modernized a legacy jQuery front-end application for a global reinsurance client to a React-based architecture',
+      'Redesigned and consolidated 16+ fragmented pages into a single, unified interface using Kendo React components and Kendo Grid',
+      'Improved application performance, maintainability, and user experience through modern component architecture',
+      'Collaborated with backend teams to ensure secure, seamless API integration during the migration',
+    ],
+    technologies: [
+      'React',
+      'TypeScript',
+      'JavaScript',
+      'Kendo UI',
+      'Kendo Grid',
+      'HTML5',
+      'CSS3',
+      'REST APIs',
+      'jQuery Migration',
+    ],
+    icon: 'Briefcase',
+    companyUrl: 'https://www.everestglobal.com',
+    highlight: false,
+  },
+  {
+    id: 3,
+    title: 'Junior Associate',
+    company: 'Synechron',
+    location: 'Pune, India',
+    duration: 'November 2022 â€“ March 2024',
+    employmentType: 'Full-time',
+    roles: ['Full-Stack Developer', 'UI Engineer'],
+    achievements: [
+      'Transitioned from foundational training to delivering production-ready web products',
+      'Built reusable UI components and analytics dashboards, enhancing overall application architecture',
+      'Gained hands-on experience with MongoDB and RESTful APIs for end-to-end feature delivery',
+      'Applied modern JavaScript and responsive design principles across enterprise modules',
+    ],
+    technologies: [
+      'React',
+      'JavaScript (ES6+)',
+      'MongoDB',
+      'REST APIs',
+      'HTML5',
+      'CSS3',
+      'Responsive Design',
+    ],
+    icon: 'Briefcase',
     companyUrl: 'https://www.synechron.com',
-    highlight: true
+    highlight: false,
   },
 ];
 
@@ -51,45 +95,62 @@ export const education = [
   {
     id: 1,
     degree: 'B.E. in Information Technology',
-    institution: 'University of Mumbai',
-    location: 'Mumbai, India',
-    duration: '2019 – 2022',
+    institution: 'Finolex Academy of Management & Technology (University of Mumbai)',
+    location: 'Ratnagiri / Mumbai, India',
+    duration: '2019 â€“ 2022',
     score: 'CGPA: 8.7/10',
     courses: [
       'Advanced Web Technologies',
       'Data Structures & Algorithms',
       'Database Management Systems',
       'Software Engineering',
-      'Cloud Computing'
+      'Cloud Computing',
     ],
     achievements: [
-      'Published research paper: “Face Mask Detection System” (IJIRSET, Oct 2021)',
+      'Published research paper: "Face Mask Detection System" (IJIRSET, Oct 2021)',
       'Developed Face Mask Detection System using TensorFlow, OpenCV, and Flask (95% accuracy)',
-      'Active member of Coding Club and Tech Society'
+      'Active member of Coding Club and Tech Society',
     ],
-    icon: GraduationCap,
-    institutionUrl: 'https://mu.ac.in'
+    icon: 'GraduationCap',
+    institutionUrl: 'https://famt.ac.in',
   },
   {
     id: 2,
-    degree: 'Diploma in Information Technology',
-    institution: 'MSBTE (Maharashtra State Board of Technical Education)',
+    degree: 'Professional Certificate, Information Technology',
+    institution: 'QSpiders - Software Testing Training Institute',
+    location: 'India',
+    duration: 'June 2022 â€“ November 2022',
+    score: 'Completed',
+    courses: [
+      'Software Testing Fundamentals',
+      'Manual & Automation Testing',
+      'SQL & Core Java',
+      'SDLC & QA Workflows',
+    ],
+    achievements: ['Completed intensive software testing and QA engineering training'],
+    icon: 'GraduationCap',
+    institutionUrl: 'https://qspiders.com',
+  },
+  {
+    id: 3,
+    degree: 'Diploma in Engineering, Information Technology',
+    institution: 'Maharashtra State Board of Technical Education (MSBTE)',
     location: 'Mumbai, India',
-    duration: '2017 – 2019',
+    duration: 'March 2017 â€“ March 2019',
     score: '77%',
     courses: [
       'Web Development Fundamentals',
       'Programming in C & C++',
       'Computer Networks',
-      'Object-Oriented Programming'
+      'Object-Oriented Programming',
     ],
     achievements: [
       'Top 5% of graduating class',
-      'Completed industrial training at a local software firm'
+      'Completed industrial training at a local software firm',
     ],
-    icon: GraduationCap,
-    institutionUrl: 'https://msbte.org.in'
-  }
+    icon: 'GraduationCap',
+    institutionUrl: 'https://msbte.org.in',
+  },
 ];
 
 export const certifications = [
@@ -100,7 +161,7 @@ export const certifications = [
     date: 'Jan 2025',
     credentialUrl: 'https://coursera.org/verify/professional-cert/meta-frontend-developer',
     category: 'Frontend Development',
-    icon: Award
+    icon: 'Award',
   },
   {
     id: 2,
@@ -109,16 +170,16 @@ export const certifications = [
     date: 'Feb 2025',
     credentialUrl: 'https://coursera.org/verify/meta-frontend-cert',
     category: 'Frontend Development',
-    icon: Award
+    icon: 'Award',
   },
   {
     id: 3,
-    name: 'React – The Complete Guide 2024 (incl. Next.js, Redux)',
+    name: 'React â€“ The Complete Guide 2024 (incl. Next.js, Redux)',
     issuer: 'Udemy',
     date: 'Nov 2024',
     credentialId: 'UC-f95122b3-d22b-4a73-8845-ec8dd8ed1db0',
     category: 'Frontend Development',
-    icon: Award
+    icon: 'Award',
   },
   {
     id: 4,
@@ -127,7 +188,7 @@ export const certifications = [
     date: 'Nov 2024',
     credentialId: '1SHMXZQK7XU2',
     category: 'JavaScript',
-    icon: Award
+    icon: 'Award',
   },
   {
     id: 5,
@@ -136,7 +197,7 @@ export const certifications = [
     date: 'Nov 2024',
     credentialId: '1VQ3G85SHMLB',
     category: 'Python',
-    icon: Award
+    icon: 'Award',
   },
   {
     id: 6,
@@ -145,7 +206,7 @@ export const certifications = [
     date: 'Oct 2024',
     credentialId: 'LF-afmewpuuqy',
     category: 'Backend Development',
-    icon: Award
+    icon: 'Award',
   },
   {
     id: 7,
@@ -154,233 +215,139 @@ export const certifications = [
     date: '2024',
     credentialId: 'LF-hn5yf0n6tp',
     category: 'Software Security',
-    icon: Award
+    icon: 'Award',
   },
   {
     id: 8,
+    name: 'Programming for Everybody (Getting Started with Python)',
+    issuer: 'University of Michigan via Coursera',
+    date: '2021',
+    category: 'Python',
+    icon: 'Award',
+  },
+  {
+    id: 9,
+    name: 'Machine Learning Foundations: A Case Study Approach',
+    issuer: 'University of Washington via Coursera',
+    date: '2021',
+    category: 'AI & Machine Learning',
+    icon: 'Award',
+  },
+  {
+    id: 10,
+    name: 'Modern JavaScript: ES6 Basics',
+    issuer: 'Coursera',
+    date: '2021',
+    category: 'JavaScript',
+    icon: 'Award',
+  },
+  {
+    id: 11,
     name: 'IT Security: Defense Against the Digital Dark Arts',
     issuer: 'Google',
     date: '2020',
     credentialId: 'ZX3VPWSSTH4S',
     category: 'Cybersecurity',
-    icon: Award
+    icon: 'Award',
   },
   {
-    id: 9,
+    id: 12,
     name: 'Introduction to Cloud Identity',
     issuer: 'Google Cloud',
     date: '2020',
     credentialId: 'U5QSJ5NKGADD',
     category: 'Cloud Computing',
-    icon: Award
-  }
+    icon: 'Award',
+  },
+  {
+    id: 13,
+    name: 'Technical Support Fundamentals',
+    issuer: 'Google',
+    date: '2020',
+    category: 'IT Fundamentals',
+    icon: 'Award',
+  },
 ];
 
 export const skills = [
   {
-    category: "Frontend Development",
-    icon: Code,
+    category: 'AI & Agentic Systems',
+    icon: 'Monitor',
     items: [
-      { name: "React", icon: "⚛️" },
-      { name: "Next.js", icon: "▲" },
-      { name: "TypeScript", icon: "🔷" },
-      { name: "JavaScript (ES6+)", icon: "🟨" },
-      { name: "HTML5", icon: "🌐" },
-      { name: "CSS3", icon: "🎨" },
-      { name: "Tailwind CSS", icon: "💨" },
-      { name: "Material UI", icon: "🧩" },
-      { name: "Kendo UI", icon: "🛠️" },
-      { name: "Redux", icon: "📦" },
-      { name: "Context API", icon: "🔗" }
-    ]
+      { name: 'LangGraph & LangChain', icon: 'ðŸ•¸ï¸' },
+      { name: 'Azure OpenAI & Azure PTU', icon: 'ðŸ¤–' },
+      { name: 'Claude & Multi-Agent Systems', icon: 'âš¡' },
+      { name: 'AI Governance & Guardrails', icon: 'ðŸ›¡ï¸' },
+      { name: 'Embeddings & RAG', icon: 'ðŸ§ ' },
+    ],
   },
   {
-    category: "Backend & DevOps",
-    icon: Settings,
+    category: 'Frontend Development',
+    icon: 'Code',
     items: [
-      { name: "Node.js", icon: "🟢" },
-      { name: "Express.js", icon: "🚂" },
-      { name: "REST APIs", icon: "🔌" },
-      { name: "Azure", icon: "🔵" },
-      { name: "Docker", icon: "🐳" },
-      { name: "CI/CD Pipelines", icon: "🔄" },
-      { name: "Git", icon: "📚" },
-      { name: "JWT", icon: "🔐" },
-      { name: "OAuth 2.0", icon: "🔑" },
-      { name: "Linux", icon: "🐧" }
-    ]
+      { name: 'React', icon: 'âš›ï¸' },
+      { name: 'Next.js', icon: 'â–²' },
+      { name: 'TypeScript', icon: 'ðŸ”·' },
+      { name: 'Angular', icon: 'ðŸ…°ï¸' },
+      { name: 'JavaScript (ES6+)', icon: 'ðŸŸ¨' },
+      { name: 'Tailwind CSS', icon: 'ðŸ’¨' },
+      { name: 'Material UI', icon: 'ðŸ§©' },
+      { name: 'Kendo UI', icon: 'ðŸ› ï¸' },
+      { name: 'Zustand & Redux', icon: 'ðŸ»' },
+    ],
   },
   {
-    category: "Data Visualization",
-    icon: BarChart3,
+    category: 'Backend & Databases',
+    icon: 'Database',
     items: [
-      { name: "AG Grid", icon: "📋" },
-      { name: "Highcharts", icon: "📈" },
-      { name: "Nivo", icon: "🎯" },
-      { name: "Chart.js", icon: "📉" },
-      { name: "D3.js", icon: "✨" }
-    ]
+      { name: 'Python', icon: 'ðŸ' },
+      { name: 'FastAPI', icon: 'âš¡' },
+      { name: 'Node.js & Express', icon: 'ðŸŸ¢' },
+      { name: 'PostgreSQL & pgvector', icon: 'ðŸ˜' },
+      { name: 'MySQL & MongoDB', icon: 'ðŸ—„ï¸' },
+      { name: 'SQLAlchemy & Redis', icon: 'ðŸŸ¥' },
+      { name: 'WebSockets & Kafka', icon: 'ðŸ“¡' },
+      { name: 'OAuth 2.0, SSO & JWT', icon: 'ðŸ”' },
+    ],
   },
   {
-    category: "Testing & Tools",
-    icon: TestTube,
+    category: 'Cloud, Containers & DevOps',
+    icon: 'Cloud',
     items: [
-      { name: "Jest", icon: "🃏" },
-      { name: "React Testing Library", icon: "⚛️" },
-      { name: "Cypress", icon: "🌲" },
-      { name: "Postman", icon: "📬" },
-      { name: "Webpack", icon: "📦" },
-      { name: "Vite", icon: "⚡" },
-      { name: "ESLint", icon: "✅" },
-      { name: "Prettier", icon: "💎" }
-    ]
+      { name: 'Azure Kubernetes Service (AKS)', icon: 'â˜¸ï¸' },
+      { name: 'Microsoft Azure', icon: 'ðŸ”µ' },
+      { name: 'Docker', icon: 'ðŸ³' },
+      { name: 'CI/CD Pipelines', icon: 'ðŸ”„' },
+      { name: 'GitHub Actions', icon: 'âš™ï¸' },
+      { name: 'Nginx', icon: 'ðŸŒ' },
+      { name: 'AWS', icon: 'ðŸŸ ' },
+      { name: 'Linux', icon: 'ðŸ§' },
+    ],
   },
   {
-    category: "Mobile Development",
-    icon: Smartphone,
+    category: 'Data Visualization',
+    icon: 'BarChart3',
     items: [
-      { name: "React Native", icon: "⚛️" },
-      { name: "PWA", icon: "📱" },
-      { name: "Responsive Design", icon: "📐" }
-    ]
+      { name: 'AG Grid', icon: 'ðŸ“‹' },
+      { name: 'Recharts', icon: 'ðŸ“Š' },
+      { name: 'Highcharts', icon: 'ðŸ“ˆ' },
+      { name: 'Nivo', icon: 'ðŸŽ¯' },
+      { name: 'Chart.js', icon: 'ðŸ“‰' },
+    ],
   },
   {
-    category: "Cloud & Infrastructure",
-    icon: Cloud,
+    category: 'Mobile & Testing',
+    icon: 'Smartphone',
     items: [
-      { name: "Azure", icon: "🔵" },
-      { name: "AWS", icon: "🟠" },
-      { name: "Docker", icon: "🐳" },
-      { name: "Serverless", icon: "⚡" },
-      { name: "CI/CD Automation", icon: "🤖" }
-    ]
-  }
+      { name: 'React Native (Expo)', icon: 'ðŸ“±' },
+      { name: 'Jest', icon: 'ðŸƒ' },
+      { name: 'React Testing Library', icon: 'âš›ï¸' },
+      { name: 'Pytest', icon: 'ðŸ§ª' },
+      { name: 'Cypress', icon: 'ðŸŒ²' },
+      { name: 'Postman', icon: 'ðŸ“¬' },
+    ],
+  },
 ];
 
-export const projects = [
-  {
-    id: 'banking-dashboard',
-    title: 'Enterprise Banking Dashboard',
-    description: 'Modernized banking systems with React, Next.js, and Azure deployments for improved scalability and security.',
-    icon: DollarSign,
-    tech: 'React, Next.js, Kendo React, Azure, Docker',
-    highlights: [
-      'Migrated 16+ legacy pages',
-      'Improved performance by 25%',
-      'OAuth 2.0 integration'
-    ],
-    category: 'Web Application',
-    date: '2023-11-15',
-    status: 'Completed',
-    githubUrl: 'https://github.com/abiddasurkar/banking-dashboard',
-    liveUrl: 'https://abiddasurkar.github.io/banking-dashboard/'
-  },
-  {
-    id: 'document-processing-system',
-    title: 'Document Processing System',
-    description: 'AI-powered OCR and document extraction app for automated classification and validation workflows.',
-    icon: BookOpen,
-    tech: 'React, Next.js, Python, Azure AI, Docker',
-    highlights: [
-      'OCR document extraction',
-      'Machine learning classification',
-      'Automated workflow',
-      'Cloud deployment'
-    ],
-    category: 'AI/ML Application',
-    date: '2023-08-20',
-    status: 'Completed',
-    githubUrl: 'https://github.com/abiddasurkar/document-processing-system',
-    liveUrl: 'https://abiddasurkar.github.io/document-processing-system'
-  },
-  {
-    id: 'ecommerce-platform',
-    title: 'E-Commerce Platform',
-    description: 'Full-stack e-commerce solution with secure payments, inventory, and admin management.',
-    icon: DollarSign,
-    tech: 'React, Node.js, MongoDB, Stripe API, Redux',
-    highlights: [
-      'Shopping cart functionality',
-      'Payment processing integration',
-      'Admin dashboard',
-      'Product search and filtering'
-    ],
-    category: 'Web Application',
-    date: '2024-01-10',
-    status: 'Completed',
-    githubUrl: 'https://github.com/abiddasurkar/ecommerce-platform',
-    liveUrl: 'https://abiddasurkar.github.io/ecommerce-platform'
-  },
-  {
-    id: 'portfolio',
-    title: 'Personal Portfolio',
-    description: 'Modern responsive portfolio website showcasing projects and skills with smooth animations.',
-    icon: User,
-    tech: 'React, Next.js, Tailwind CSS, Framer Motion',
-    highlights: [
-      'Responsive design',
-      'Smooth animations',
-      'Project showcase',
-      'Contact integration'
-    ],
-    category: 'Portfolio Website',
-    date: '2024-02-01',
-    status: 'Completed',
-    githubUrl: 'https://github.com/abiddasurkar/portfolio',
-    liveUrl: 'https://abiddasurkar.github.io/portfolio'
-  },
-  {
-    id: 'weather-dashboard',
-    title: 'Weather Dashboard',
-    description: 'Real-time weather application with location-based forecasting and interactive data visualization.',
-    icon: Cloud,
-    tech: 'React, Next.js, Weather API, Tailwind CSS',
-    highlights: [
-      'Real-time weather data',
-      'Location-based forecasting',
-      'Interactive maps',
-      'Multi-day forecast'
-    ],
-    category: 'Web Application',
-    date: '2023-10-05',
-    status: 'Completed',
-    githubUrl: 'https://github.com/abiddasurkar/weather-dashboard',
-    liveUrl: 'https://abiddasurkar.github.io/weather-dashboard/'
-  },
-  {
-    id: 'multi-data-dashboard',
-    title: 'Multi-Data Dashboard',
-    description: 'Comprehensive analytics dashboard aggregating multiple data sources with real-time visualizations.',
-    icon: BarChart3,
-    tech: 'React, Next.js, Chart.js, MongoDB, Node.js',
-    highlights: [
-      'Real-time data aggregation',
-      'Advanced visualizations',
-      'Custom filtering',
-      'Export functionality'
-    ],
-    category: 'Data Visualization',
-    date: '2024-03-12',
-    status: 'Completed',
-    githubUrl: 'https://github.com/abiddasurkar/multi-data-dashboard',
-    liveUrl: 'https://abiddasurkar.github.io/multi-data-dashboard/'
-  },
-  {
-    id: 'collaborative-whiteboard',
-    title: 'Collaborative Whiteboard',
-    description: 'Real-time collaborative drawing and brainstorming tool with live synchronization across users.',
-    icon: Pencil,
-    tech: 'React, Node.js, WebSocket, Canvas API, Redis',
-    highlights: [
-      'Real-time collaboration',
-      'Drawing tools',
-      'Live synchronization',
-      'User presence tracking'
-    ],
-    category: 'Web Application',
-    date: '2024-02-15',
-    status: 'Completed',
-    githubUrl: 'https://github.com/abiddasurkar/collaborative-whiteboard',
-    liveUrl: null
-  }
-];
+
+export { projects } from './projectsData';

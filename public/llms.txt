@@ -1,0 +1,45 @@
+# Abid Dasurkar — Full Stack AI Engineer
+
+> Official technical portfolio of **Abid Dasurkar**, Full Stack AI Engineer at Synechron (Client: Mashreq Bank, UAE) with 4+ years of experience building enterprise Agentic Studios, multi-agent LLM orchestration pipelines, React/Next.js web applications, and containerized FastAPI services on Azure Kubernetes Service (AKS).
+
+- **Role:** Full Stack AI Engineer (Consultant via Synechron — Client: Mashreq Bank, UAE)
+- **Location:** Pune, Maharashtra, India
+- **Portfolio URL:** https://abiddasurkar.github.io/portfolio/
+- **GitHub:** https://github.com/abiddasurkar
+- **LinkedIn:** https://www.linkedin.com/in/abiddasurkar/
+- **Resume PDF:** https://abiddasurkar.github.io/portfolio/ABID_FullStack_Developer_4Yrs_Experience.pdf
+- **Email:** abiddasurkar@gmail.com
+
+## Core Engineering Stack
+- **AI & Multi-Agent Systems:** LangGraph, LangChain, Azure OpenAI, Azure PTU, Claude, GPT models, RAG, Embeddings, AI Governance & LLM Guardrails
+- **Frontend:** React, Next.js, TypeScript, Angular, JavaScript (ES6+), Tailwind CSS, Material UI, Kendo React, Zustand, Redux
+- **Backend, Streaming & Data:** Python, FastAPI, Node.js, Express.js, PostgreSQL, pgvector, MySQL, MongoDB, WebSockets, Kafka, REST APIs
+- **Cloud, Security & DevOps:** Azure, Azure Kubernetes Service (AKS), AWS, Docker, GitHub Actions CI/CD, OAuth 2.0, SSO, JWT, PAT
+
+## Experience Summary
+1. **Consultant — Full Stack AI Engineer | Mashreq (via Synechron)** (Apr 2026 – Present)
+   - Delivering an enterprise AI governance and agentic workflow platform (Agentic Studio) for Mashreq Bank, UAE using Next.js, TypeScript, Python (FastAPI), and LangGraph.
+   - Built an 8-agent AI pipeline (Python, FastAPI, LangGraph, Azure OpenAI) converting Pega workflows into Camunda BPMN XML with 89%+ mapping accuracy using WebSockets and Kafka.
+   - Built a 6-agent LLM solution (LangGraph, Claude, GPT models) converting Figma designs into production-ready React applications (MUI, Tailwind, Ant Design, Chakra UI, shadcn/ui).
+   - Deployed containerized workloads on Azure Kubernetes Service (AKS) with Docker, Azure PTU orchestration, and OAuth 2.0 / SSO / JWT / LLM guardrails.
+2. **Consultant — Frontend Developer | Everest (via Synechron)** (Mar 2024 – Jul 2025)
+   - Modernized legacy jQuery reinsurance application into a unified React architecture consolidating 16+ fragmented pages with Kendo React & Kendo Grid.
+3. **Junior Associate | Synechron** (Nov 2022 – Mar 2024)
+   - Built reusable UI components, analytics dashboards, MongoDB modules, and AI document extraction workflows (+25% data processing efficiency, +15% client adoption).
+
+## Static Case Studies (`/projects/<slug>/`)
+- `/projects/job-hunter-ai/` — **Job Hunter AI** (`https://github.com/abiddasurkar/job-hunter-ai`)
+- `/projects/biai/` — **BIAI — AI Business Advisor** (`https://github.com/Wise-AIBI/BIAI`)
+- `/projects/coupon-referral-marketplace/` — **Coupon Referral Marketplace** (`https://github.com/abiddasurkar/coupon-referral-marketplace`)
+- `/projects/vulnerability-detector/` — **Bug Bounty Scanner v6.0** (`https://github.com/abiddasurkar/vulnerability-detector`)
+- `/projects/pet-adoption/` — **Pet Adoption Management System** (`https://github.com/abiddasurkar/pet-adoption-frontend`)
+- `/projects/progress-tracker/` — **Progress Tracker Mobile App** (`https://github.com/abiddasurkar/progress-tracker`)
+- `/projects/banking-dashboard/` — **Enterprise Reinsurance & Banking UI** (`https://github.com/abiddasurkar/banking-dashboard`)
+- `/projects/document-processing-system/` — **Document Processing System** (`https://github.com/abiddasurkar/document-processing-system`)
+- `/projects/multi-data-dashboard/` — **Multi-Data Dashboard** (`https://github.com/abiddasurkar/multi-data-dashboard`)
+- `/projects/ecommerce-platform/` — **E-Commerce Platform** (`https://github.com/abiddasurkar/ecommerce-platform`)
+- `/projects/portfolio/` — **Personal Portfolio (Next.js)** (`https://github.com/abiddasurkar/portfolio`)
+
+## Education & Publication
+- **B.E. in Information Technology** — Finolex Academy of Management & Technology (University of Mumbai), CGPA 8.7/10 (2019–2022)
+- **Research Publication:** "Face Mask Detection System" — IJIRSET (Oct 2021)

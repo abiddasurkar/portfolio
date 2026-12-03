@@ -1,48 +1,27 @@
-import React, { useState, useEffect } from 'react';
+'use client';
+
+import { useEffect, useState } from 'react';
 import { ChevronUp } from 'lucide-react';
-import { useTheme } from '../../context/ThemeContext';
 
-const ScrollToTop = () => {
+export default function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
-  const { isDark } = useTheme();
 
-  // Show button when page is scrolled down
   useEffect(() => {
-    const toggleVisibility = () => {
-      if (window.pageYOffset > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    };
-
-    window.addEventListener('scroll', toggleVisibility);
+    const toggleVisibility = () => setIsVisible(window.scrollY > 300);
+    window.addEventListener('scroll', toggleVisibility, { passive: true });
     return () => window.removeEventListener('scroll', toggleVisibility);
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
+  if (!isVisible) return null;
 
   return (
-    <>
-      {isVisible && (
-        <button
-          onClick={scrollToTop}
-          className={`fixed bottom-8 right-8 z-40 p-4 rounded-full transition-all duration-300 hover:scale-110 hover:-translate-y-1 focus:outline-none focus:ring-4 ${isDark
-              ? 'bg-gradient-to-r from-cyan-500 to-purple-500 shadow-lg hover:shadow-2xl shadow-cyan-500/30 hover:shadow-cyan-500/50 focus:ring-cyan-300'
-              : 'bg-gradient-to-r from-cyan-400 to-purple-400 shadow-lg hover:shadow-2xl shadow-cyan-400/30 hover:shadow-cyan-400/50 focus:ring-cyan-200'
-            }`}
-          aria-label="Scroll to top"
-        >
-          <ChevronUp className="w-6 h-6 text-white" />
-        </button>
-      )}
-    </>
+    <button
+      type="button"
+      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      className="fixed bottom-6 right-6 z-40 p-3 rounded-xl border border-zinc-800 bg-zinc-900 text-emerald-400 shadow-lg hover:scale-105 hover:bg-zinc-800 dark:border-emerald-500/30 dark:bg-zinc-900/90 dark:hover:bg-zinc-800 transition-all"
+      aria-label="Scroll to top"
+    >
+      <ChevronUp className="w-5 h-5" aria-hidden="true" />
+    </button>
   );
-};
-
-export default ScrollToTop;
+}

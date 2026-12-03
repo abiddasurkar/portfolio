@@ -1,0 +1,36 @@
+import AboutClient from '@/components/about/AboutClient';
+import { JsonLd } from '@/components/common/JsonLd';
+import { SITE_URL, USER_PROFILE } from '@/lib/siteConfig';
+import { experience } from '@/data/profileData';
+
+export const metadata = {
+  title: 'About, Experience & Skills',
+  description: `Career timeline, technical skills, education, and certifications of ${USER_PROFILE.name}, Full Stack AI Engineer at Synechron serving Mashreq Bank UAE.`,
+  alternates: {
+    canonical: '/about/',
+  },
+};
+
+export default function AboutPage() {
+  const profilePageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: `${SITE_URL}/about/`,
+    mainEntity: {
+      '@id': `${SITE_URL}/#person`,
+    },
+    about: experience.map((role) => ({
+      '@type': 'Role',
+      roleName: role.title,
+      startDate: role.duration,
+      description: role.achievements.join(' '),
+    })),
+  };
+
+  return (
+    <>
+      <JsonLd data={profilePageSchema} />
+      <AboutClient />
+    </>
+  );
+}
