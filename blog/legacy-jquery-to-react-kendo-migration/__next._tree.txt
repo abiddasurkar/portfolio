@@ -4,4 +4,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"legacy-jquery-to-react-kendo-migration","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"blog","h":64,"c":"$Q2"}]]
-0:{"b":"BPYdIkiyWu5kT05W-MQOP","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"vzdFZBJ8b_5BoZqZ-mPoq","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
