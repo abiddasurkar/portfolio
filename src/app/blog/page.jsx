@@ -1,4 +1,5 @@
 import BlogListClient from '@/components/blog/BlogListClient';
+import PageHeader from '@/components/common/PageHeader';
 import { JsonLd } from '@/components/common/JsonLd';
 import { SITE_URL, USER_PROFILE, buildPageMetadata } from '@/lib/siteConfig';
 import { articles } from '@/data/articlesData';
@@ -31,17 +32,11 @@ export default function BlogPage() {
     <div className="py-8 sm:py-12 relative z-10">
       <JsonLd data={blogSchema} />
       <div className="container mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="text-center mb-10">
-          <p className="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-2">
-            TECHNICAL WRITING
-          </p>
-          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-zinc-900 dark:text-white mb-3">
-            Engineering Architecture Notes
-          </h1>
-          <p className="max-w-2xl mx-auto text-base sm:text-lg text-zinc-600 dark:text-zinc-300">
-            Deep dives into multi-agent AI pipelines, FastAPI backends, Azure AKS governance, and modern React &amp; Next.js performance.
-          </p>
-        </div>
+        <PageHeader
+          eyebrow="TECHNICAL WRITING"
+          title="Engineering Architecture Notes"
+          description="Deep dives into multi-agent AI pipelines, FastAPI backends, Azure AKS governance, and modern React & Next.js performance."
+        />
 
         <BlogListClient />
       </div>

@@ -4,24 +4,17 @@ import { useState } from 'react';
 import Image from 'next/image';
 import {
   MapPin,
-  Mail,
   Download,
-  Calendar,
-  Zap,
   ExternalLink,
   Award,
   Briefcase,
   GraduationCap,
-  Code,
-  Phone,
   Target,
-  Rocket,
 } from 'lucide-react';
 import { useAppContext } from '@/context/AppContext';
 import { experience, education, certifications, projects, skills } from '@/data/profileData';
 import { portfolioFaqs } from '@/data/faqData';
 import { PortfolioIcon } from '@/components/common/PortfolioIcon';
-import { GithubIcon, LinkedinIcon } from '@/components/common/SocialIcons';
 
 export default function AboutClient() {
   const { user } = useAppContext();
@@ -64,27 +57,11 @@ export default function AboutClient() {
                 </div>
               )}
 
-              <div className="flex flex-col gap-2.5 mt-4 w-full text-sm">
-                <div className="flex items-center gap-2.5 w-full rounded-xl px-3.5 py-2.5 border bg-zinc-50 text-zinc-700 border-zinc-200 dark:bg-zinc-950/60 dark:text-zinc-300 dark:border-white/10">
+              <div className="mt-4 w-full text-xs sm:text-sm">
+                <div className="flex items-center justify-center lg:justify-start gap-2 w-full rounded-xl px-3.5 py-2.5 border bg-zinc-50 text-zinc-700 border-zinc-200 dark:bg-zinc-950/60 dark:text-zinc-300 dark:border-white/10">
                   <MapPin className="w-4 h-4 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
                   <span className="truncate">{user.location}</span>
                 </div>
-                <a
-                  href={`mailto:${user.email}`}
-                  className="flex items-center gap-2.5 w-full rounded-xl px-3.5 py-2.5 border bg-zinc-50 text-zinc-700 border-zinc-200 hover:border-emerald-500/40 dark:bg-zinc-950/60 dark:text-zinc-300 dark:border-white/10 transition-colors"
-                >
-                  <Mail className="w-4 h-4 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
-                  <span className="truncate">{user.email}</span>
-                </a>
-                {user.phone && (
-                  <a
-                    href={`tel:${user.phone}`}
-                    className="flex items-center gap-2.5 w-full rounded-xl px-3.5 py-2.5 border bg-zinc-50 text-zinc-700 border-zinc-200 hover:border-emerald-500/40 dark:bg-zinc-950/60 dark:text-zinc-300 dark:border-white/10 transition-colors"
-                  >
-                    <Phone className="w-4 h-4 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
-                    <span className="truncate">{user.phone}</span>
-                  </a>
-                )}
               </div>
             </div>
 
@@ -100,24 +77,6 @@ export default function AboutClient() {
               </p>
 
               <div className="flex flex-wrap justify-center lg:justify-start gap-3 mb-6">
-                <a
-                  href={user.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-200 bg-white text-zinc-800 hover:border-zinc-300 dark:border-white/10 dark:bg-zinc-800/80 dark:text-white transition-colors text-sm font-medium"
-                >
-                  <GithubIcon className="w-4 h-4" />
-                  <span>GitHub</span>
-                </a>
-                <a
-                  href={user.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-200 bg-white text-zinc-800 hover:border-zinc-300 dark:border-white/10 dark:bg-zinc-800/80 dark:text-white transition-colors text-sm font-medium"
-                >
-                  <LinkedinIcon className="w-4 h-4" />
-                  <span>LinkedIn</span>
-                </a>
                 <a
                   href={user.resumeUrl}
                   download
@@ -167,27 +126,33 @@ export default function AboutClient() {
         </div>
 
         <div className="p-6 sm:p-8 space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div>
-              <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-3">
-                Engineering Overview
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7 space-y-3">
+              <h3 className="text-lg font-bold text-zinc-900 dark:text-white">
+                Career Story &amp; Engineering Philosophy
               </h3>
-              <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed mb-5">
-                {user.bio}
+              <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                After graduating in Information Technology from the University of Mumbai and completing intensive software QA training at QSpiders in 2022, I joined Synechron as a Junior Associate building analytics modules and MongoDB-backed features.
               </p>
+              <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                From modernizing 16+ legacy jQuery reinsurance workflows for Everest to architecting multi-agent LangGraph platforms and Enterprise Agentic Studios for Mashreq Bank (UAE), my focus remains constant: pair fast, accessible interfaces with observable, guardrail-tested backends.
+              </p>
+            </div>
+
+            <div className="lg:col-span-5">
+              <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-3">
+                Core Production Domains
+              </h3>
               <div className="flex flex-wrap gap-1.5">
                 {[
-                  'React & Next.js',
-                  'Python (FastAPI)',
-                  'LangGraph & LangChain',
-                  'Azure OpenAI & Claude',
+                  'Enterprise Agentic Studio',
+                  'Multi-Agent LLM Pipelines',
                   'AI Governance & Guardrails',
-                  'PostgreSQL & pgvector',
-                  'WebSockets & Kafka',
-                  'Docker & Azure AKS',
-                  'TypeScript',
-                  'Tailwind CSS & Kendo UI',
-                  'OAuth 2.0, SSO & JWT',
+                  'React & Next.js Architecture',
+                  'Python (FastAPI) & Kafka',
+                  'Azure OpenAI & Azure PTU',
+                  'Azure Kubernetes Service (AKS)',
+                  'OAuth 2.0, SSO, JWT & PAT',
                 ].map((item) => (
                   <span
                     key={item}
@@ -195,31 +160,6 @@ export default function AboutClient() {
                   >
                     {item}
                   </span>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-3">
-                Verified Outcomes
-              </h3>
-              <div className="grid grid-cols-2 gap-3">
-                {[
-                  { value: '4+', label: 'Years Experience', icon: Calendar },
-                  { value: '16+', label: 'Pages Modernized', icon: Code },
-                  { value: '89%+', label: 'Agent BPMN Accuracy', icon: Zap },
-                  { value: '25%', label: 'Efficiency Gain', icon: Rocket },
-                ].map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="p-4 rounded-2xl border bg-zinc-50 border-zinc-200/80 dark:bg-zinc-950/60 dark:border-white/10"
-                  >
-                    <stat.icon className="w-4 h-4 mb-2 text-emerald-600 dark:text-emerald-400" />
-                    <div className="text-xl font-bold font-mono text-zinc-900 dark:text-emerald-400">
-                      {stat.value}
-                    </div>
-                    <div className="text-xs text-zinc-600 dark:text-zinc-400">{stat.label}</div>
-                  </div>
                 ))}
               </div>
             </div>

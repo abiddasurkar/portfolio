@@ -10,30 +10,19 @@ import {
   Send,
   CheckCircle,
   MessageCircle,
-  Copy,
-  Check,
 } from 'lucide-react';
 import { useAppContext } from '@/context/AppContext';
 import { GithubIcon, LinkedinIcon } from '@/components/common/SocialIcons';
+import CopyEmailButton from '@/components/common/CopyEmailButton';
+import PageHeader from '@/components/common/PageHeader';
 
 export default function ContactClient() {
   const { user } = useAppContext();
   const [formState, setFormState] = useState({ name: '', email: '', subject: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
-  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleChange = (e) => {
     setFormState((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-  };
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(user.email);
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2500);
-    } catch {
-      // Clipboard unavailable
-    }
   };
 
   const handleSubmit = (e) => {
@@ -57,17 +46,11 @@ export default function ContactClient() {
 
   return (
     <div className="container mx-auto max-w-6xl px-4 sm:px-6 relative z-10 py-8 sm:py-12">
-      <div className="text-center mb-10">
-        <p className="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-2">
-          DIRECT CONTACT
-        </p>
-        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-zinc-900 dark:text-white mb-3">
-          Get In Touch
-        </h1>
-        <p className="text-zinc-600 dark:text-zinc-300 text-base sm:text-lg max-w-2xl mx-auto">
-          Open to Full Stack AI Engineering, Next.js Architecture, and Multi-Agent LLM consulting opportunities.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="DIRECT CONTACT"
+        title="Get In Touch"
+        description="Open to Full Stack AI Engineering, Next.js Architecture, and Multi-Agent LLM consulting opportunities."
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-1 p-7 rounded-3xl border bg-white border-zinc-200/90 shadow-lg dark:bg-zinc-900/75 dark:border-white/10">
@@ -99,25 +82,28 @@ export default function ContactClient() {
             ))}
           </div>
 
-          <button
-            type="button"
-            onClick={handleCopyEmail}
-            className="mt-6 w-full py-2.5 px-4 rounded-xl border text-sm font-medium flex items-center justify-center gap-2 transition-colors bg-zinc-50 hover:bg-zinc-100 border-zinc-200 text-zinc-800 dark:bg-zinc-800/70 dark:hover:bg-zinc-800 dark:border-white/10 dark:text-zinc-200"
-          >
-            {copiedEmail ? (
-              <>
-                <Check className="w-4 h-4 text-emerald-500" />
-                <span>Email Copied</span>
-              </>
-            ) : (
-              <>
-                <Copy className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                <span>Copy Email Address</span>
-              </>
-            )}
-          </button>
+          <CopyEmailButton
+            email={user.email}
+            label="Copy Email Address"
+            copiedLabel="Email Copied"
+            className="mt-6 w-full py-2.5 px-4 rounded-xl border text-sm font-medium bg-zinc-50 hover:bg-zinc-100 border-zinc-200 text-zinc-800 dark:bg-zinc-800/70 dark:hover:bg-zinc-800 dark:border-white/10 dark:text-zinc-200"
+          />
 
-          <div className="mt-7 pt-7 border-t border-zinc-200 dark:border-white/10">
+          <div className="mt-6 pt-6 border-t border-zinc-200 dark:border-white/10">
+            <p className="text-zinc-500 dark:text-zinc-400 text-xs font-mono mb-2.5">OPEN TO</p>
+            <div className="flex flex-wrap gap-1.5">
+              {['Full-Stack AI Roles', 'Agentic Workflows', 'India · UAE / GCC · Remote'].map((tag) => (
+                <span
+                  key={tag}
+                  className="px-2.5 py-1 rounded-lg font-mono text-[11px] border bg-zinc-50 border-zinc-200 text-zinc-700 dark:bg-zinc-950/60 dark:border-white/10 dark:text-zinc-300"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-6 pt-6 border-t border-zinc-200 dark:border-white/10">
             <p className="text-zinc-500 dark:text-zinc-400 text-xs font-mono mb-3">PROFILES</p>
             <div className="flex gap-2.5">
               <a

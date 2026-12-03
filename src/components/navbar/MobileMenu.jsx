@@ -3,17 +3,12 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Home, User, Briefcase, BookOpen, Mail } from 'lucide-react';
+import { isRouteActive } from './navLinks';
 
 const ICON_MAP = { Home, User, Briefcase, BookOpen, Mail };
 
-function normalizePath(path) {
-  if (!path || path === '/') return '/';
-  return path.endsWith('/') ? path.slice(0, -1) : path;
-}
-
 export default function MobileMenu({ isOpen, links, onClose }) {
   const pathname = usePathname();
-  const normCurrent = normalizePath(pathname);
 
   if (!isOpen) return null;
 
@@ -24,11 +19,7 @@ export default function MobileMenu({ isOpen, links, onClose }) {
     >
       <div className="p-2.5 space-y-1">
         {links.map(({ path, label, iconName }) => {
-          const normTarget = normalizePath(path);
-          const isActive =
-            normTarget === '/projects' || normTarget === '/blog'
-              ? normCurrent === normTarget || normCurrent.startsWith(`${normTarget}/`)
-              : normCurrent === normTarget;
+          const isActive = isRouteActive(pathname, path);
           const Icon = ICON_MAP[iconName] || Home;
           return (
             <Link

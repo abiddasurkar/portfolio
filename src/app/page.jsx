@@ -1,9 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import {
-  MapPin,
-  Mail,
-  Phone,
   ArrowRight,
   Code,
   Cpu,
@@ -53,32 +50,8 @@ export default function HomePage() {
               </div>
 
               <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-2xl">
-                {USER_PROFILE.bio}
+                Delivering enterprise AI governance platforms, multi-agent LLM orchestration, and high-craft Next.js &amp; Python (FastAPI) systems — currently consulting for Mashreq Bank (UAE) via Synechron.
               </p>
-
-              {/* Contact Metadata Row */}
-              <div className="flex flex-wrap gap-3 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                  {USER_PROFILE.location}
-                </span>
-                <span>•</span>
-                <a
-                  href={`mailto:${USER_PROFILE.email}`}
-                  className="inline-flex items-center gap-1.5 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
-                >
-                  <Mail className="w-4 h-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                  {USER_PROFILE.email}
-                </a>
-                <span>•</span>
-                <a
-                  href={`tel:${USER_PROFILE.phone}`}
-                  className="inline-flex items-center gap-1.5 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
-                >
-                  <Phone className="w-4 h-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                  {USER_PROFILE.phone}
-                </a>
-              </div>
 
               {/* 10-Second Recruiter Scan Quick Actions */}
               <QuickRecruiterBar />

@@ -1,23 +1,11 @@
 'use client';
 
-import { useState } from 'react';
-import { Check, Copy, Download } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { USER_PROFILE, withBasePath } from '@/lib/siteConfig';
 import { GithubIcon, LinkedinIcon } from '@/components/common/SocialIcons';
+import CopyEmailButton from '@/components/common/CopyEmailButton';
 
 export default function QuickRecruiterBar() {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(USER_PROFILE.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch {
-      // Clipboard unavailable
-    }
-  };
-
   return (
     <div className="flex flex-wrap items-center gap-2.5">
       <a
@@ -29,23 +17,12 @@ export default function QuickRecruiterBar() {
         <span>Resume PDF (4 Yrs)</span>
       </a>
 
-      <button
-        type="button"
-        onClick={handleCopy}
-        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-xs sm:text-sm border bg-white border-zinc-200 text-zinc-800 hover:border-emerald-500/50 dark:bg-zinc-900 dark:border-white/10 dark:text-zinc-200 dark:hover:border-emerald-500/50 transition-all"
-      >
-        {copied ? (
-          <>
-            <Check className="w-4 h-4 text-emerald-500" />
-            <span>Email Copied</span>
-          </>
-        ) : (
-          <>
-            <Copy className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-            <span>Copy Email</span>
-          </>
-        )}
-      </button>
+      <CopyEmailButton
+        email={USER_PROFILE.email}
+        label="Copy Email"
+        copiedLabel="Email Copied"
+        className="px-4 py-2.5 rounded-xl font-medium text-xs sm:text-sm border bg-white border-zinc-200 text-zinc-800 hover:border-emerald-500/50 dark:bg-zinc-900 dark:border-white/10 dark:text-zinc-200 dark:hover:border-emerald-500/50"
+      />
 
       <a
         href={USER_PROFILE.github}

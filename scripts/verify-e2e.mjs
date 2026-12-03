@@ -194,29 +194,27 @@ async function run() {
     await page.getByText('Technical Support Fundamentals').waitFor({ state: 'visible' });
 
     // 5. PROJECTS MODULE
-    console.log('[5/7] Testing Projects search, filters, view modes, and modals...');
+    console.log('[5/8] Testing Projects search, filters, view modes, and modals...');
     await page.goto(`${rootUrl}projects/`, { waitUntil: 'networkidle' });
     const searchInput = page.getByLabel('Search projects');
     await searchInput.fill('LangGraph');
-    await page.getByRole('heading', { name: 'Job Hunter AI' }).waitFor();
+    await page.getByRole('link', { name: 'Job Hunter AI' }).first().waitFor();
     await page.getByRole('button', { name: 'Clear search' }).click();
 
-    await page.getByRole('button', { name: /Filters/i }).click();
     await page.getByRole('button', { name: /Mobile Application/i }).click();
-    await page.getByRole('heading', { name: 'Progress Tracker Mobile App' }).waitFor();
+    await page.getByRole('link', { name: 'Progress Tracker Mobile App' }).first().waitFor();
     await page.getByRole('button', { name: /Clear all filters/i }).click();
 
     await page.getByRole('button', { name: 'List view' }).click();
-    await page.getByRole('button', { name: 'Carousel view' }).click();
     await page.getByRole('button', { name: 'Grid view' }).click();
 
-    await page.locator('article', { hasText: 'Job Hunter AI' }).first().click();
+    await page.getByRole('button', { name: 'Quick view Job Hunter AI' }).click();
     await page.locator('[role="dialog"]').waitFor({ state: 'visible' });
     await page.keyboard.press('Escape');
     await page.locator('[role="dialog"]').waitFor({ state: 'hidden' });
 
     // 6. CASE STUDY ROUTE
-    console.log('[6/7] Testing static Case Study page...');
+    console.log('[6/8] Testing static Case Study page...');
     await page.locator('article', { hasText: 'Job Hunter AI' }).locator('a', { hasText: 'Case Study' }).first().click();
     await page.waitForURL('**/projects/job-hunter-ai/');
     await page.getByRole('heading', { name: 'Job Hunter AI', level: 1 }).waitFor();
