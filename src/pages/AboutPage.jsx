@@ -234,7 +234,7 @@ const AboutPage = () => {
                     <div className="flex items-center justify-center lg:justify-start gap-3 mb-3 relative z-20">
                       <Code className="w-6 h-6 text-cyan-400 animate-pulse relative z-20" />
                       <p className="text-xl sm:text-2xl text-cyan-300 font-semibold drop-shadow-md relative z-20">
-                        Frontend Developer
+                        {user.title}
                       </p>
                     </div>
 
@@ -326,10 +326,10 @@ const AboutPage = () => {
                   <Award className="w-6 h-6 sm:w-7 sm:h-7 text-cyan-300 animate-pulse" />
                   <Briefcase className="w-6 h-6 sm:w-7 sm:h-7 text-purple-300 animate-bounce" />
                 </div>
-                3 Years of Digital Excellence
+                4+ Years of Digital Excellence
               </h2>
               <p className="text-sm sm:text-base text-cyan-100">
-                Frontend Specialist • React & Next.js Expert • Performance Optimizer
+                Full Stack AI Engineer • React & Next.js • Python (FastAPI) • Agentic AI & AKS
               </p>
             </div>
           </div>
@@ -358,10 +358,11 @@ const AboutPage = () => {
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {[
-                      'React & Next.js', 'TypeScript', 'Performance Optimization',
-                      'Modern UI/UX', 'CI/CD Pipelines', 'Micro Frontends',
-                      'State Management', 'REST APIs', 'OAuth 2.0', 'Docker',
-                      'Agile Methodology', 'Code Reviews', 'Mentoring'
+                      'React & Next.js', 'Python (FastAPI)', 'LangGraph & AI Agents',
+                      'LLM Orchestration', 'AI Governance & Guardrails', 'Docker & AKS',
+                      'TypeScript', 'Tailwind CSS', 'PostgreSQL & Redis',
+                      'MCP Servers', 'REST APIs & OAuth 2.0', 'CI/CD Pipelines',
+                      'Agile & Code Reviews'
                     ].map((passion, index) => (
                       <span
                         key={passion}
@@ -377,17 +378,17 @@ const AboutPage = () => {
                   </div>
                 </div>
 
-                {/* 3-Year Milestones */}
+                {/* Career Impact */}
                 <div>
                   <h4 className={`text-lg font-semibold mb-4 flex items-center gap-2 ${isDark ? 'text-purple-300' : 'text-purple-600'}`}>
                     <Target className="w-5 h-5" />
-                    3-Year Impact
+                    Career Impact
                   </h4>
                   <div className="grid grid-cols-2 gap-3">
                     {[
-                      { value: '3+', label: 'Years Experience', icon: Calendar, color: 'cyan' },
+                      { value: '4+', label: 'Years Experience', icon: Calendar, color: 'cyan' },
                       { value: '16+', label: 'Apps Modernized', icon: Code, color: 'purple' },
-                      { value: '40%', label: 'Performance Gain', icon: Zap, color: 'green' },
+                      { value: '100%', label: 'Doc Accuracy', icon: Zap, color: 'green' },
                       { value: '60%', label: 'Deployment Speed', icon: Rocket, color: 'pink' }
                     ].map((stat, index) => (
                       <div
@@ -421,7 +422,7 @@ const AboutPage = () => {
                   ? 'dark:bg-cyan-500/10 dark:text-cyan-300 dark:border-cyan-500/30'
                   : 'bg-cyan-100/50 text-cyan-700 border-cyan-400/30'
                   }`}>
-                  3 Years Experience
+                  4+ Years Experience
                 </div>
               </div>
 
@@ -533,7 +534,7 @@ const AboutPage = () => {
               <div className="mt-8 sm:mt-12 pt-6 border-t border-gray-600/40">
                 <div className="flex items-center justify-between mb-4">
                   <h4 className={`text-lg font-semibold ${isDark ? 'text-cyan-300' : 'text-cyan-600'}`}>
-                    3-Year Career Journey
+                    Career Journey (2022–2026)
                   </h4>
                   <span className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
                     {experience.length} Positions • Continuous Growth
@@ -555,6 +556,7 @@ const AboutPage = () => {
                     <span>2023</span>
                     <span>2024</span>
                     <span>2025</span>
+                    <span>2026</span>
                   </div>
                 </div>
 

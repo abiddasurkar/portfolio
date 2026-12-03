@@ -11,9 +11,9 @@ const profileImagePath = process.env.PUBLIC_URL + '/user.jpg';
 const initialState = {
   user: {
     name: 'Abid Dasurkar',
-    title: 'Frontend Developer',
+    title: 'Full Stack AI Engineer',
     tagline:
-      'Frontend Developer | React & Next.js Expert | Cloud & DevOps | 3+ Years Building Scalable Web Applications',
+      'Full Stack AI Engineer | React, Next.js & Python (FastAPI) | LLM & Agentic Workflows | AKS & Docker',
     email: 'abiddasurkar@gmail.com',
     phone: '+91 8275434589',
     location: 'Pune, Maharashtra, India',
@@ -22,9 +22,8 @@ const initialState = {
     twitter: '',
     resumeUrl: resumePath,
     profileImage: profileImagePath,
-    bio: `Frontend Developer at Synechron with 3+ years of hands-on experience building scalable, high-performance web applications using React and Next.js. 
-Skilled in modern UI/UX development, TypeScript, and CI/CD automation with Docker and Azure. 
-Certified Meta Front-End Developer with a passion for creating responsive, accessible, and visually engaging user interfaces.`,
+    bio: `Full Stack AI Engineer at Synechron (Client: Mashreq Bank, UAE) with 4+ years of experience building AI governance platforms, agentic workflows, and scalable web applications. 
+Proficient in React, Next.js, Python (FastAPI), LangGraph, and Docker on Azure Kubernetes Service (AKS), with a strong focus on reliability, security, and clean UI/UX.`,
   },
   theme: 'light',
   loading: false,

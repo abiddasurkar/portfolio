@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import Navbar from '../common/Navbar';
+import Navbar from '../common/navbar/Navbar';
 import Footer from '../common/Footer';
 import ScrollToTop from '../common/ScrollToTop';
 import { useTheme } from '../../context/ThemeContext';
