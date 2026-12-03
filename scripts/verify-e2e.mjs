@@ -142,16 +142,25 @@ async function run() {
     await page.getByRole('button', { name: 'Next featured project' }).click();
     await page.getByRole('heading', { name: /Coupon Referral Marketplace/i }).waitFor();
 
-    // 2. THEME MODULE
-    console.log('[2/7] Testing Theme persistence...');
-    const initialDark = await page.evaluate(() => document.documentElement.classList.contains('dark'));
+    // 2. THEME MODULE (Browser/System auto-detection + live OS sync + manual override)
+    console.log('[2/7] Testing Browser/System Theme detection & persistence...');
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.waitForFunction(() => document.documentElement.classList.contains('dark') === true);
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.waitForFunction(() => document.documentElement.classList.contains('dark') === false);
+
     const themeToggleBtn = page.getByRole('button', { name: /Switch to (dark|light) mode/i });
     await themeToggleBtn.click();
     const toggledDark = await page.evaluate(() => document.documentElement.classList.contains('dark'));
-    assert.equal(toggledDark, !initialDark, 'Theme toggle did not flip html.dark');
+    assert.equal(toggledDark, true, 'Manual theme toggle did not switch to dark');
     await page.reload({ waitUntil: 'networkidle' });
     const persistedDark = await page.evaluate(() => document.documentElement.classList.contains('dark'));
-    assert.equal(persistedDark, toggledDark, 'Theme preference did not persist across reload');
+    assert.equal(persistedDark, true, 'Manual override did not persist across reload');
+
+    // Toggle back to match system light and verify override clears so OS tracking resumes
+    await page.getByRole('button', { name: /Switch to light mode/i }).click();
+    const overrideAfterReset = await page.evaluate(() => localStorage.getItem('portfolio-theme-override'));
+    assert.equal(overrideAfterReset, null, 'Override should clear when matching browser theme');
 
     // 3. MOBILE NAVBAR MODULE
     console.log('[3/7] Testing Mobile Navbar drawer...');

@@ -2,11 +2,11 @@ export function ThemeScript() {
   const script = `
     (function() {
       try {
-        var saved = localStorage.getItem('theme');
+        localStorage.removeItem('theme');
+        var override = localStorage.getItem('portfolio-theme-override');
         var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var dark = saved ? saved === 'dark' : prefersDark;
-        if (dark) document.documentElement.classList.add('dark');
-        else document.documentElement.classList.remove('dark');
+        var dark = override === 'dark' ? true : override === 'light' ? false : prefersDark;
+        document.documentElement.classList.toggle('dark', dark);
       } catch (e) {}
     })();
   `;
