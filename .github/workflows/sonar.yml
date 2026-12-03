@@ -1,0 +1,40 @@
+name: SonarQube Code Quality
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+jobs:
+  sonarqube:
+    name: SonarQube Scan
+    runs-on: ubuntu-latest
+    env:
+      HAS_SONAR_TOKEN: ${{ secrets.SONAR_TOKEN != '' }}
+
+    steps:
+      - name: Check SonarQube secret configuration
+        if: env.HAS_SONAR_TOKEN != 'true'
+        run: |
+          echo "SONAR_TOKEN secret is not configured yet — skipping SonarQube scan."
+          echo "Configure SonarQube Cloud (https://sonarcloud.io) and add secrets.SONAR_TOKEN in repository settings to enable analysis."
+
+      - name: Checkout repository
+        if: env.HAS_SONAR_TOKEN == 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: SonarQube Scan
+        if: env.HAS_SONAR_TOKEN == 'true'
+        uses: SonarSource/sonarqube-scan-action@v7
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          args: >
+            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION || 'abiddasurkar' }}
+            -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY || 'abiddasurkar_portfolio' }}
