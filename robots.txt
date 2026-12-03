@@ -1,4 +1,14 @@
-User-agent: *
+User-Agent: *
+Allow: /
+
+User-Agent: Googlebot
+User-Agent: Google-Extended
+User-Agent: GPTBot
+User-Agent: OAI-SearchBot
+User-Agent: PerplexityBot
+User-Agent: ClaudeBot
+User-Agent: Anthropic-AI
+User-Agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://abiddasurkar.github.io/portfolio/sitemap.xml

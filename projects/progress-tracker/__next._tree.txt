@@ -1,0 +1,7 @@
+:HL["/portfolio/_next/static/chunks/0rybsyj_fob_b.css","style"]
+:HL["/portfolio/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/portfolio/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"progress-tracker","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"projects","h":64,"c":"$Q2"}]]
+0:{"b":"4GhO1MuMG6kBiWNEZLP6Z","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
