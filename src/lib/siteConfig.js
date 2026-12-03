@@ -50,3 +50,35 @@ export const USER_PROFILE = {
     'Pune India',
   ],
 };
+
+export function buildPageMetadata({ title, description, canonical, keywords, type = 'website' }) {
+  const fullUrl = canonical === '/' ? SITE_URL : `${SITE_URL}${canonical}`;
+  return {
+    title,
+    description,
+    ...(keywords ? { keywords } : {}),
+    alternates: { canonical },
+    openGraph: {
+      type,
+      locale: 'en_US',
+      url: fullUrl,
+      siteName: `${USER_PROFILE.name} Portfolio`,
+      title: `${title} — ${USER_PROFILE.name}`,
+      description,
+      images: [
+        {
+          url: `${SITE_URL}${USER_PROFILE.ogImagePath}`,
+          width: 512,
+          height: 512,
+          alt: `${USER_PROFILE.name} — ${USER_PROFILE.title}`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${title} — ${USER_PROFILE.name}`,
+      description,
+      images: [`${SITE_URL}${USER_PROFILE.ogImagePath}`],
+    },
+  };
+}

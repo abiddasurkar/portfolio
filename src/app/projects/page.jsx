@@ -1,15 +1,13 @@
 import ProjectsClient from '@/components/projects/ProjectsClient';
 import { JsonLd } from '@/components/common/JsonLd';
-import { SITE_URL, USER_PROFILE } from '@/lib/siteConfig';
+import { SITE_URL, USER_PROFILE, buildPageMetadata } from '@/lib/siteConfig';
 import { projects } from '@/data/profileData';
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: 'Projects — AI Agents, Full-Stack & Enterprise Web Apps',
   description: `Explore ${projects.length} AI/ML, full-stack, mobile, and enterprise web engineering projects built by ${USER_PROFILE.name} using Python, FastAPI, LangGraph, React, Next.js, and Docker.`,
-  alternates: {
-    canonical: '/projects/',
-  },
-};
+  canonical: '/projects/',
+});
 
 export default function ProjectsPage() {
   const itemListSchema = {

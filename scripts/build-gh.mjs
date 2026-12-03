@@ -10,3 +10,5 @@ execSync('npx next build', {
       process.env.NEXT_PUBLIC_SITE_URL || 'https://abiddasurkar.github.io/portfolio',
   },
 });
+
+execSync('node scripts/normalize-rsc-segments.mjs', { stdio: 'inherit' });

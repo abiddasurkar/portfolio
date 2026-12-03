@@ -10,7 +10,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { projects } from '@/data/profileData';
-import { SITE_URL, USER_PROFILE } from '@/lib/siteConfig';
+import { SITE_URL, USER_PROFILE, buildPageMetadata } from '@/lib/siteConfig';
 import { JsonLd } from '@/components/common/JsonLd';
 import { PortfolioIcon } from '@/components/common/PortfolioIcon';
 import { GithubIcon } from '@/components/common/SocialIcons';
@@ -27,20 +27,13 @@ export async function generateMetadata({ params }) {
     return { title: 'Project Not Found' };
   }
 
-  return {
+  return buildPageMetadata({
     title: `${project.title} — Case Study`,
     description: `${project.description} Built with ${project.tech}.`,
     keywords: [project.title, project.category, ...project.tech.split(', '), USER_PROFILE.name],
-    alternates: {
-      canonical: `/projects/${project.id}/`,
-    },
-    openGraph: {
-      title: `${project.title} — ${USER_PROFILE.name}`,
-      description: project.description,
-      url: `${SITE_URL}/projects/${project.id}/`,
-      type: 'article',
-    },
-  };
+    canonical: `/projects/${project.id}/`,
+    type: 'article',
+  });
 }
 
 export default async function ProjectDetailPage({ params }) {

@@ -56,7 +56,7 @@ export const metadata = {
     description: USER_PROFILE.shortSummary,
     images: [
       {
-        url: withBasePath(USER_PROFILE.ogImagePath),
+        url: `${SITE_URL}${USER_PROFILE.ogImagePath}`,
         width: 512,
         height: 512,
         alt: `${USER_PROFILE.name} — ${USER_PROFILE.title}`,
@@ -67,7 +67,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: `${USER_PROFILE.name} — ${USER_PROFILE.title}`,
     description: USER_PROFILE.shortSummary,
-    images: [withBasePath(USER_PROFILE.ogImagePath)],
+    images: [`${SITE_URL}${USER_PROFILE.ogImagePath}`],
   },
   icons: {
     icon: withBasePath('/favicon.ico'),
@@ -105,7 +105,7 @@ export default function RootLayout({ children }) {
         name: USER_PROFILE.name,
         jobTitle: USER_PROFILE.title,
         url: SITE_URL,
-        image: `${SITE_URL}${withBasePath(USER_PROFILE.profileImagePath)}`,
+        image: `${SITE_URL}${USER_PROFILE.profileImagePath}`,
         email: USER_PROFILE.email,
         telephone: USER_PROFILE.phone,
         description: USER_PROFILE.shortSummary,
