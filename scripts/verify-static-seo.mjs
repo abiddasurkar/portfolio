@@ -19,13 +19,23 @@ const EXPECTED_PROJECT_SLUGS = [
   'portfolio',
 ];
 
+const EXPECTED_ARTICLE_SLUGS = [
+  '8-agent-pega-to-camunda-langgraph',
+  'enterprise-agentic-studio-aks',
+  'figma-to-react-multi-agent-llm',
+  'legacy-jquery-to-react-kendo-migration',
+  'nextjs-16-static-export-windows-rsc-fix',
+];
+
 const EXPECTED_HTML_FILES = [
   'index.html',
   'about/index.html',
   'projects/index.html',
+  'blog/index.html',
   'contact/index.html',
   '404.html',
   ...EXPECTED_PROJECT_SLUGS.map((slug) => `projects/${slug}/index.html`),
+  ...EXPECTED_ARTICLE_SLUGS.map((slug) => `blog/${slug}/index.html`),
 ];
 
 const REQUIRED_STATIC_FILES = [
@@ -114,6 +124,12 @@ for (const slug of EXPECTED_PROJECT_SLUGS) {
   assert.ok(
     sitemap.includes(`https://abiddasurkar.github.io/portfolio/projects/${slug}/`),
     `Sitemap missing project URL: ${slug}`
+  );
+}
+for (const slug of EXPECTED_ARTICLE_SLUGS) {
+  assert.ok(
+    sitemap.includes(`https://abiddasurkar.github.io/portfolio/blog/${slug}/`),
+    `Sitemap missing article URL: ${slug}`
   );
 }
 

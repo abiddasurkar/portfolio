@@ -3,9 +3,9 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, User, Briefcase, Mail } from 'lucide-react';
+import { Home, User, Briefcase, BookOpen, Mail } from 'lucide-react';
 
-const NAV_ICON_MAP = { Home, User, Briefcase, Mail };
+const NAV_ICON_MAP = { Home, User, Briefcase, BookOpen, Mail };
 
 function normalizePath(path) {
   if (!path || path === '/') return '/';
@@ -17,8 +17,8 @@ const NavLink = React.memo(({ path, label, iconName }) => {
   const normCurrent = normalizePath(pathname);
   const normTarget = normalizePath(path);
   const isActive =
-    normTarget === '/projects'
-      ? normCurrent === '/projects' || normCurrent.startsWith('/projects/')
+    normTarget === '/projects' || normTarget === '/blog'
+      ? normCurrent === normTarget || normCurrent.startsWith(`${normTarget}/`)
       : normCurrent === normTarget;
 
   const Icon = NAV_ICON_MAP[iconName] || Home;

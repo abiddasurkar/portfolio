@@ -8,8 +8,10 @@ import {
   Layers,
   Tag,
   Zap,
+  BookOpen,
 } from 'lucide-react';
 import { projects } from '@/data/profileData';
+import { articles } from '@/data/articlesData';
 import { SITE_URL, USER_PROFILE, buildPageMetadata } from '@/lib/siteConfig';
 import { JsonLd } from '@/components/common/JsonLd';
 import { PortfolioIcon } from '@/components/common/PortfolioIcon';
@@ -47,6 +49,7 @@ export default async function ProjectDetailPage({ params }) {
   const project = projects[index];
   const prevProject = projects[(index - 1 + projects.length) % projects.length];
   const nextProject = projects[(index + 1) % projects.length];
+  const relatedArticles = articles.filter((a) => a.relatedProjectSlug === project.id);
   const techList = project.tech.split(', ');
 
   const caseStudySchema = {
@@ -195,6 +198,46 @@ export default async function ProjectDetailPage({ params }) {
                     </li>
                   ))}
                 </ul>
+              </section>
+            )}
+
+            {project.deepDive && project.deepDive.length > 0 && (
+              <section className="p-5 sm:p-6 rounded-2xl border bg-zinc-50/70 border-zinc-200 dark:bg-zinc-950/50 dark:border-white/10">
+                <h2 className="text-lg font-bold text-zinc-900 dark:text-white mb-3">
+                  Engineering Deep Dive &amp; Implementation Notes
+                </h2>
+                <div className="space-y-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                  {project.deepDive.map((para) => (
+                    <p key={para}>{para}</p>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {relatedArticles.length > 0 && (
+              <section>
+                <h2 className="text-lg font-bold text-zinc-900 dark:text-white mb-3">
+                  Related Engineering Articles
+                </h2>
+                <div className="space-y-2.5">
+                  {relatedArticles.map((article) => (
+                    <Link
+                      key={article.slug}
+                      href={`/blog/${article.slug}/`}
+                      className="flex items-center justify-between gap-3 p-4 rounded-2xl border bg-zinc-50 border-zinc-200 hover:border-emerald-400 dark:bg-zinc-950/60 dark:border-white/10 dark:hover:border-emerald-500/40 transition-colors"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-mono text-xs text-emerald-700 dark:text-emerald-400 mb-0.5">
+                          {article.category} • {article.readTime}
+                        </div>
+                        <div className="font-semibold text-sm text-zinc-900 dark:text-white truncate">
+                          {article.title}
+                        </div>
+                      </div>
+                      <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+                    </Link>
+                  ))}
+                </div>
               </section>
             )}
 

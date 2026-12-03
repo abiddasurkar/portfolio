@@ -1,5 +1,6 @@
 import { SITE_URL } from '@/lib/siteConfig';
 import { projects } from '@/data/profileData';
+import { articles } from '@/data/articlesData';
 
 export const dynamic = 'force-static';
 
@@ -26,6 +27,12 @@ export default function sitemap() {
       priority: 0.95,
     },
     {
+      url: `${SITE_URL}/blog/`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
       url: `${SITE_URL}/contact/`,
       lastModified,
       changeFrequency: 'monthly',
@@ -40,5 +47,12 @@ export default function sitemap() {
     priority: project.featured ? 0.85 : 0.75,
   }));
 
-  return [...staticRoutes, ...projectRoutes];
+  const articleRoutes = articles.map((article) => ({
+    url: `${SITE_URL}/blog/${article.slug}/`,
+    lastModified: new Date(article.publishedAt || '2026-12-03'),
+    changeFrequency: 'monthly',
+    priority: 0.85,
+  }));
+
+  return [...staticRoutes, ...projectRoutes, ...articleRoutes];
 }

@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useAppContext } from '@/context/AppContext';
 import { experience, education, certifications, projects, skills } from '@/data/profileData';
+import { portfolioFaqs } from '@/data/faqData';
 import { PortfolioIcon } from '@/components/common/PortfolioIcon';
 import { GithubIcon, LinkedinIcon } from '@/components/common/SocialIcons';
 
@@ -422,6 +423,28 @@ export default function AboutClient() {
             </button>
           </div>
         )}
+      </section>
+
+      {/* Frequently Asked Questions */}
+      <section className="rounded-3xl border bg-white border-zinc-200/90 shadow-lg p-6 sm:p-8 dark:bg-zinc-900/75 dark:border-white/10">
+        <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">
+          Engineering &amp; Role FAQ
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {portfolioFaqs.map((faq) => (
+            <div
+              key={faq.question}
+              className="rounded-2xl p-5 border bg-zinc-50/70 border-zinc-200/80 dark:bg-zinc-950/50 dark:border-white/10"
+            >
+              <h3 className="font-bold text-sm sm:text-base text-zinc-900 dark:text-white mb-2">
+                {faq.question}
+              </h3>
+              <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   );

@@ -35,6 +35,9 @@ export default function Footer() {
             <Link href="/projects/" className="text-zinc-600 hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400 transition-colors">
               Projects
             </Link>
+            <Link href="/blog/" className="text-zinc-600 hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400 transition-colors">
+              Writing
+            </Link>
             <Link href="/contact/" className="text-zinc-600 hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400 transition-colors">
               Contact
             </Link>

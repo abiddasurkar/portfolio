@@ -222,8 +222,16 @@ async function run() {
     await page.getByRole('heading', { name: 'Job Hunter AI', level: 1 }).waitFor();
     await page.getByText('SYSTEM ARCHITECTURE FLOW').waitFor();
 
-    // 7. CONTACT & 404
-    console.log('[7/7] Testing Contact & 404...');
+    // 7. WRITING / BLOG MODULE
+    console.log('[7/8] Testing Writing / Blog index, filter & TechArticle page...');
+    await page.goto(`${rootUrl}blog/`, { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'Multi-Agent Systems' }).click();
+    await page.getByRole('link', { name: /Designing an 8-Agent Pega-to-Camunda/i }).click();
+    await page.waitForURL('**/blog/8-agent-pega-to-camunda-langgraph/');
+    await page.getByRole('heading', { name: /Designing an 8-Agent Pega-to-Camunda/i, level: 1 }).waitFor();
+
+    // 8. CONTACT & 404
+    console.log('[8/8] Testing Contact & 404...');
     await page.goto(`${rootUrl}contact/`, { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: /Copy Email Address/i }).click();
     await page.getByRole('button', { name: /Email Copied/i }).waitFor();
@@ -234,7 +242,7 @@ async function run() {
     allow404 = false;
 
     assert.equal(errors.length, 0, `Runtime browser errors captured:\n${errors.join('\n')}`);
-    console.log('PASS: All 7 E2E modules verified cleanly in headless Chrome with 0 runtime errors.');
+    console.log('PASS: All 8 E2E modules verified cleanly in headless Chrome with 0 runtime errors.');
   } finally {
     await browser.close();
     if (server) server.close();

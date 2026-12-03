@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { USER_PROFILE, withBasePath } from '@/lib/siteConfig';
 import { projects } from '@/data/profileData';
+import { articles } from '@/data/articlesData';
 import HomeProjectsCarousel from '@/components/home/HomeProjectsCarousel';
 import QuickRecruiterBar from '@/components/home/QuickRecruiterBar';
 
@@ -263,9 +264,50 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Published Research */}
+      {/* Technical Writing & Published Research */}
       <section className="py-10 pb-20">
-        <div className="container mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="container mx-auto max-w-6xl px-4 sm:px-6 space-y-6">
+          <div className="rounded-3xl p-6 sm:p-8 border bg-white border-zinc-200/90 dark:bg-zinc-900/60 dark:border-white/10">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div>
+                <p className="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">
+                  ENGINEERING WRITING
+                </p>
+                <h2 className="text-2xl font-bold text-zinc-900 dark:text-white">
+                  Architecture Deep Dives
+                </h2>
+              </div>
+              <Link
+                href="/blog/"
+                className="text-sm font-medium text-emerald-700 dark:text-emerald-400 hover:underline"
+              >
+                Read all {articles.length} articles →
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {articles.slice(0, 3).map((article) => (
+                <Link
+                  key={article.slug}
+                  href={`/blog/${article.slug}/`}
+                  className="p-4 rounded-2xl border bg-zinc-50/70 border-zinc-200/80 hover:border-emerald-500/40 dark:bg-zinc-950/60 dark:border-white/10 dark:hover:border-emerald-500/40 transition-colors flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 mb-1.5">
+                      {article.category} • {article.readTime}
+                    </div>
+                    <h3 className="font-bold text-sm text-zinc-900 dark:text-white mb-2 line-clamp-2">
+                      {article.title}
+                    </h3>
+                  </div>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2">
+                    {article.summary}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </div>
+
           <div className="rounded-3xl p-6 sm:p-8 border bg-white border-zinc-200/90 dark:bg-zinc-900/60 dark:border-white/10">
             <div className="flex items-center gap-2 font-mono text-xs font-semibold text-amber-700 dark:text-amber-400 mb-3">
               <BookOpen className="w-4 h-4" aria-hidden="true" />
