@@ -45,49 +45,49 @@ export default function AboutClient() {
         </div>
 
         <div className="px-6 sm:px-8 pb-8">
-          <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 -mt-12 sm:-mt-14">
-            <div className="flex flex-col items-center lg:items-start lg:flex-shrink-0">
+          <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 -mt-12 sm:-mt-16">
+            <div className="w-full max-w-[260px] mx-auto lg:mx-0 lg:w-64 flex flex-col items-stretch lg:flex-shrink-0">
               {!imageError ? (
                 <Image
                   src={user.profileImage}
                   alt={`${user.name} — ${user.title}`}
-                  width={160}
-                  height={160}
+                  width={256}
+                  height={304}
                   priority
                   onError={() => setImageError(true)}
-                  className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl border-4 border-white dark:border-zinc-900 shadow-xl object-cover object-top z-10"
+                  className="relative w-full h-64 sm:h-72 rounded-2xl border-4 border-white dark:border-zinc-900 shadow-xl object-cover object-[center_12%] z-10"
                 />
               ) : (
-                <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl border-4 border-white dark:border-zinc-900 shadow-xl bg-zinc-900 flex items-center justify-center text-emerald-400 text-3xl font-bold z-10">
+                <div className="relative w-full h-64 sm:h-72 rounded-2xl border-4 border-white dark:border-zinc-900 shadow-xl bg-zinc-900 flex items-center justify-center text-emerald-400 text-3xl font-bold z-10">
                   AD
                 </div>
               )}
 
-              <div className="flex flex-col items-center lg:items-start gap-2.5 mt-4 w-full text-sm">
-                <div className="flex items-center gap-2 rounded-xl px-3.5 py-2 border bg-zinc-50 text-zinc-700 border-zinc-200 dark:bg-zinc-950/60 dark:text-zinc-300 dark:border-white/10">
-                  <MapPin className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                  <span>{user.location}</span>
+              <div className="flex flex-col gap-2.5 mt-4 w-full text-sm">
+                <div className="flex items-center gap-2.5 w-full rounded-xl px-3.5 py-2.5 border bg-zinc-50 text-zinc-700 border-zinc-200 dark:bg-zinc-950/60 dark:text-zinc-300 dark:border-white/10">
+                  <MapPin className="w-4 h-4 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
+                  <span className="truncate">{user.location}</span>
                 </div>
                 <a
                   href={`mailto:${user.email}`}
-                  className="flex items-center gap-2 rounded-xl px-3.5 py-2 border bg-zinc-50 text-zinc-700 border-zinc-200 hover:border-emerald-500/40 dark:bg-zinc-950/60 dark:text-zinc-300 dark:border-white/10 transition-colors"
+                  className="flex items-center gap-2.5 w-full rounded-xl px-3.5 py-2.5 border bg-zinc-50 text-zinc-700 border-zinc-200 hover:border-emerald-500/40 dark:bg-zinc-950/60 dark:text-zinc-300 dark:border-white/10 transition-colors"
                 >
-                  <Mail className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                  <span>{user.email}</span>
+                  <Mail className="w-4 h-4 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
+                  <span className="truncate">{user.email}</span>
                 </a>
                 {user.phone && (
                   <a
                     href={`tel:${user.phone}`}
-                    className="flex items-center gap-2 rounded-xl px-3.5 py-2 border bg-zinc-50 text-zinc-700 border-zinc-200 hover:border-emerald-500/40 dark:bg-zinc-950/60 dark:text-zinc-300 dark:border-white/10 transition-colors"
+                    className="flex items-center gap-2.5 w-full rounded-xl px-3.5 py-2.5 border bg-zinc-50 text-zinc-700 border-zinc-200 hover:border-emerald-500/40 dark:bg-zinc-950/60 dark:text-zinc-300 dark:border-white/10 transition-colors"
                   >
-                    <Phone className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                    <span>{user.phone}</span>
+                    <Phone className="w-4 h-4 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
+                    <span className="truncate">{user.phone}</span>
                   </a>
                 )}
               </div>
             </div>
 
-            <div className="flex-1 text-center lg:text-left pt-2 lg:pt-14">
+            <div className="flex-1 text-center lg:text-left pt-2 lg:pt-20">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-900 dark:text-white mb-2">
                 {user.name}
               </h1>

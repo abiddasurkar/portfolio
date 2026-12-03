@@ -117,9 +117,9 @@ export default function HomePage() {
                       src={withBasePath(USER_PROFILE.profileImagePath)}
                       alt={`${USER_PROFILE.name} — ${USER_PROFILE.title}`}
                       width={112}
-                      height={112}
+                      height={132}
                       priority
-                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover object-top border-2 border-emerald-500/40 shadow-md"
+                      className="w-24 h-28 sm:w-28 sm:h-32 rounded-2xl object-cover object-[center_12%] border-2 border-emerald-500/40 shadow-md"
                     />
                   </div>
                   <div className="min-w-0">
