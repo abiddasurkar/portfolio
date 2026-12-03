@@ -40,6 +40,13 @@
 - `/projects/ecommerce-platform/` — **E-Commerce Platform** (`https://github.com/abiddasurkar/ecommerce-platform`)
 - `/projects/portfolio/` — **Personal Portfolio (Next.js)** (`https://github.com/abiddasurkar/portfolio`)
 
+## Engineering Articles (`/blog/<slug>/`)
+- `/blog/8-agent-pega-to-camunda-langgraph/` — Designing an 8-Agent Pega-to-Camunda BPMN Pipeline with LangGraph & Azure OpenAI
+- `/blog/enterprise-agentic-studio-aks/` — Building an Enterprise Agentic Studio & LLM Guardrails on Azure Kubernetes Service (AKS)
+- `/blog/figma-to-react-multi-agent-llm/` — Converting Figma Designs into Production React Code with a 6-Agent LLM Pipeline
+- `/blog/legacy-jquery-to-react-kendo-migration/` — Modernizing 16+ Legacy jQuery Enterprise Pages into Unified React & Kendo Grid
+- `/blog/nextjs-16-static-export-windows-rsc-fix/` — Fixing Next.js 16 Static Export RSC Prefetch 404s on Windows & GitHub Pages
+
 ## Education & Publication
 - **B.E. in Information Technology** — Finolex Academy of Management & Technology (University of Mumbai), CGPA 8.7/10 (2019–2022)
 - **Research Publication:** "Face Mask Detection System" — IJIRSET (Oct 2021)
